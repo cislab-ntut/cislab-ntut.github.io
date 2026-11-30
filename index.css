@@ -983,15 +983,15 @@ header.page-head {
 	--media-h: min(82vh, 680px);
 	position: relative;
 	flex: 0 1 auto;
-	height: var(--media-h);
-	width: calc(var(--media-h) * var(--r, 1));
-	min-width: min(420px, calc(100vw - 32px - 340px));
-	max-width: calc(100vw - 32px - 340px);
+	/* 照片框直接用照片的比例：寬度放不下時高度跟著縮，不會出現黑邊 */
+	width: min(calc(var(--media-h) * var(--r, 1)), calc(100vw - 32px - 340px));
+	aspect-ratio: var(--r, 1);
+	align-self: center;
 	display: grid;
 	place-items: center;
 	background: #000;
 }
-.photo-big { display: block; width: 100%; height: 100%; object-fit: contain; }
+.photo-big { display: block; width: 100%; height: 100%; object-fit: cover; }
 .ig-arrow {
 	position: absolute;
 	top: 50%;
@@ -2299,7 +2299,7 @@ footer .container {
 	.ig-post { flex-direction: column; overflow-y: auto; padding-bottom: env(safe-area-inset-bottom); }
 	.ig-head { order: -1; }
 	.ig-media { flex: 0 0 auto; width: 100%; min-width: 0; max-width: none; height: auto; }
-	.photo-big { height: auto; max-height: 62vh; }
+	.photo-big { height: auto; }   /* 手機上照片撐滿整個寬度（直式照片就往下捲） */
 	.ig-side { display: contents; }
 	.ig-body { flex: 0 0 auto; overflow: visible; padding-bottom: 4px; }
 	.ig-foot { border-top: 0; padding-bottom: 18px; }

@@ -48,3 +48,8 @@ place: 台北 大安區 // Da'an, Taipei
 ## 實驗室出遊 | Lab Trips | 研究室旅行
 
 ## 近期活動 | Recent Activities | 最近の活動
+
+### AIS3 CLUB 南區一日資安體驗營 // AIS3 CLUB One-Day Cybersecurity Camp (South) // AIS3 CLUB 南部 1日セキュリティ体験キャンプ
+date: 2026-11-14
+place: 國立屏東大學（屏商校區） // National Pingtung University (Minsheng Campus) // 国立屏東大学（屏商キャンパス）
+![大合照 // Group photo // 集合写真](image/gallery/2026-11-ais3-club-south/01.jpg =1600x1066)

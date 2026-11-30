@@ -197,13 +197,15 @@
 		$('photoMedia').style.setProperty('--r', ratio);
 
 		$('photoHead').innerHTML = '<span class="ig-avatar" aria-hidden="true"><svg><use href="#cis-mark-bold"></use></svg></span>' +
-			'<div class="ig-who"><b id="photoTitle">' + esc(bi(a.title)) + '</b>' +
+			'<div class="ig-who"><b id="photoTitle">CIS Lab</b>' +   // 像 IG 帳號名稱；活動名稱寫在下面的貼文說明
 			(place ? '<a href="' + esc(mapUrl(place)) + '" target="_blank" rel="noopener">' + esc(bi(place)) + '</a>' : '') + '</div>';
-		$('photoBody').innerHTML = '<p><b>CIS Lab</b> ' + esc(bi(p.caption) || bi(a.title)) + '</p>' +
+		// 貼文說明：粗體寫活動名稱，後面接這張照片的說明
+		$('photoBody').innerHTML = '<p><b>' + esc(bi(a.title)) + '</b> ' + esc(bi(p.caption)) + '</p>' +
 			'<p class="ig-tags">' + (a.cat.zh ? '#' + esc(CIS.pick(a.cat.zh, a.cat.en, a.cat.ja).replace(/\s+/g, '')) + ' ' : '') + '#CISLab</p>';
 		$('photoFoot').innerHTML = (date ? '<time datetime="' + esc(date.slice(0, 10)) + '"><i class="fa-regular fa-calendar"></i>' + esc(date) + '</time>' : '<span></span>') +
 			'<span class="ig-pos">' + (i + 1) + ' / ' + slides.length + '</span>';
-		dlg.setAttribute('aria-labelledby', 'photoTitle');
+		dlg.removeAttribute('aria-labelledby');
+		dlg.setAttribute('aria-label', bi(a.title));   // 對話框用活動名稱命名（標題列只寫 CIS Lab）
 
 		// 同一本相簿的照片用圓點表示
 		var mine = [];
