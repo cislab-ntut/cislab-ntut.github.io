@@ -127,7 +127,7 @@
 					(e.tag ? '<span class="pill">' + esc(e.tag) + '</span>' : '') +
 					(e.note ? '<span class="pill pill--note">' + esc(e.note) + '</span>' : '') + '</div>' +
 					'<h3 class="pub-title">' + mdInline(e.title) + '</h3>' +
-					(e.authors ? '<p class="pub-authors">' + highlightAuthors(e.authors) + '</p>' : '') +
+					(e.authors ? '<p class="pub-authors notranslate" translate="no">' + highlightAuthors(e.authors) + '</p>' : '') +
 					(e.venue ? '<p class="pub-venue"><em>' + esc(e.venue) + '</em>' + (e.year ? ', ' + esc(e.year) : '') + '</p>' : '') +
 					(links ? '<p class="pub-links">' + links + '</p>' : '') +
 					'</li>';
@@ -165,7 +165,7 @@
 				if (en && who) who = who.split(/[、,]\s*/).map(function (n) { return people.zh2en[n] || n; }).join(', ');
 				return '<li class="t-item' + (faculty ? ' is-faculty' : '') + '"><div class="t-title">' +
 					'<i class="fa-solid ' + (faculty ? 'fa-award' : 'fa-trophy') + '"></i>' + mdInline(title) + '</div>' +
-					(who ? '<div class="t-who">' + esc(who) + '</div>' : '') + '</li>';
+					(who ? '<div class="t-who notranslate" translate="no">' + esc(who) + '</div>' : '') + '</li>';
 			}).join('') + '</ul></li>';
 		}).join('') + '</ol>';
 		if (!list.length) box.innerHTML = '<p class="state-msg"><i class="fa-regular fa-calendar-xmark"></i> ' + ui('rangeEmpty') + '</p>';

@@ -80,6 +80,8 @@ window.I18N_EN = {
 	'life.track': 'Photos; use the left and right arrow keys to browse',
 	'life.empty': 'Albums are on their way. Stay tuned!',
 	'life.viewer': 'Photo',
+	'life.like': 'Like',
+	'life.share': 'Share this album',
 	'ui.prevPhoto': 'Previous photo',
 	'ui.nextPhoto': 'Next photo',
 
@@ -230,6 +232,8 @@ window.I18N_JA = {
 	'life.track': '写真（左右の矢印キーで切り替え）',
 	'life.empty': 'アルバムは準備中です。お楽しみに！',
 	'life.viewer': '写真',
+	'life.like': 'いいね',
+	'life.share': 'このアルバムを共有',
 	'ui.prevPhoto': '前の写真',
 	'ui.nextPhoto': '次の写真',
 
@@ -360,6 +364,9 @@ window.I18N_UI = {
 		moreNews: function (n) { return '顯示更多（還有 ' + n + ' 則）'; },
 		lifeAll: '全部',
 		photoCount: function (n) { return n + ' 張'; },
+		albumPhotos: '這本相簿的照片',
+		albumTotal: function (n) { return '相簿共 ' + n + ' 張照片'; },
+		linkCopied: '已複製相簿連結',
 		playSlides: '播放輪播',
 		pauseSlides: '暫停輪播'
 	},
@@ -423,6 +430,9 @@ window.I18N_UI = {
 		moreNews: function (n) { return 'Show more (' + n + ' left)'; },
 		lifeAll: 'All',
 		photoCount: function (n) { return n + (n === 1 ? ' photo' : ' photos'); },
+		albumPhotos: 'Photos in this album',
+		albumTotal: function (n) { return n + (n === 1 ? ' photo' : ' photos') + ' in this album'; },
+		linkCopied: 'Album link copied',
 		playSlides: 'Play slideshow',
 		pauseSlides: 'Pause slideshow'
 	},
@@ -482,6 +492,9 @@ window.I18N_UI = {
 		moreNews: function (n) { return 'さらに表示（残り ' + n + ' 件）'; },
 		lifeAll: 'すべて',
 		photoCount: function (n) { return n + '枚'; },
+		albumPhotos: 'このアルバムの写真',
+		albumTotal: function (n) { return 'アルバム全' + n + '枚'; },
+		linkCopied: 'アルバムのリンクをコピーしました',
 		playSlides: 'スライドショーを再生',
 		pauseSlides: 'スライドショーを一時停止'
 	}

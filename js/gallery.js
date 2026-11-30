@@ -185,6 +185,7 @@
 	function mapUrl(place) {
 		return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(String(place).split(/\s+\/\/\s+/)[0]);
 	}
+	var likes = {};   // 按讚只是好玩：記在這次瀏覽，不會送出去也不顯示數字
 	function openPhoto(i) {
 		var s = slides[i];
 		if (!s) return;
@@ -199,17 +200,28 @@
 		$('photoHead').innerHTML = '<span class="ig-avatar" aria-hidden="true"><svg><use href="#cis-mark-bold"></use></svg></span>' +
 			'<div class="ig-who"><b id="photoTitle">CIS Lab</b>' +   // 像 IG 帳號名稱；活動名稱寫在下面的貼文說明
 			(place ? '<a href="' + esc(mapUrl(place)) + '" target="_blank" rel="noopener">' + esc(bi(place)) + '</a>' : '') + '</div>';
-		// 貼文說明：粗體寫活動名稱，後面接這張照片的說明
-		$('photoBody').innerHTML = '<p><b>' + esc(bi(a.title)) + '</b> ' + esc(bi(p.caption)) + '</p>' +
-			'<p class="ig-tags">' + (a.cat.zh ? '#' + esc(CIS.pick(a.cat.zh, a.cat.en, a.cat.ja).replace(/\s+/g, '')) + ' ' : '') + '#CISLab</p>';
+		// 同一本相簿的其他照片（縮圖、圓點都用）
+		var mine = [];
+		slides.forEach(function (x, j) { if (x.album === s.album) mine.push(j); });
+
+		// 貼文說明：活動名稱（粗體、另起一行）→ 這張照片的說明 → hashtag → 這本相簿的縮圖
+		$('photoBody').innerHTML = '<p class="ig-title">' + esc(bi(a.title)) + '</p>' +
+			(p.caption ? '<p class="ig-caption">' + esc(bi(p.caption)) + '</p>' : '') +
+			'<p class="ig-tags">' + (a.cat.zh ? '#' + esc(CIS.pick(a.cat.zh, a.cat.en, a.cat.ja).replace(/\s+/g, '')) + ' ' : '') + '#CISLab</p>' +
+			(mine.length > 1 ? '<section class="ig-thumbs"><h4>' + esc(ui('albumPhotos')) + '</h4><div>' + mine.map(function (j) {
+				return '<button type="button" data-photo="' + j + '"' + (j === i ? ' aria-current="true"' : '') + ' aria-label="' + esc(bi(slides[j].p.caption) || (mine.indexOf(j) + 1) + ' / ' + mine.length) + '">' +
+					'<img src="' + esc(slides[j].p.src) + '" alt="" loading="lazy"></button>';
+			}).join('') + '</div></section>' : '');
+		var liked = !!likes[p.src], lb = $('photoLike');
+		lb.setAttribute('aria-pressed', liked ? 'true' : 'false');
+		lb.classList.remove('pop');
+		lb.innerHTML = '<i class="' + (liked ? 'fa-solid' : 'fa-regular') + ' fa-heart"></i>';
 		$('photoFoot').innerHTML = (date ? '<time datetime="' + esc(date.slice(0, 10)) + '"><i class="fa-regular fa-calendar"></i>' + esc(date) + '</time>' : '<span></span>') +
 			'<span class="ig-pos">' + (i + 1) + ' / ' + slides.length + '</span>';
 		dlg.removeAttribute('aria-labelledby');
 		dlg.setAttribute('aria-label', bi(a.title));   // 對話框用活動名稱命名（標題列只寫 CIS Lab）
 
 		// 同一本相簿的照片用圓點表示
-		var mine = [];
-		slides.forEach(function (x, j) { if (x.album === s.album) mine.push(j); });
 		$('photoDots').innerHTML = mine.length > 1 ? mine.map(function (j) {
 			return '<button type="button" data-photo="' + j + '" aria-label="' + (mine.indexOf(j) + 1) + ' / ' + mine.length + '"' +
 				(j === i ? ' aria-current="true"' : '') + '></button>';
@@ -218,12 +230,44 @@
 		$('photoPrev').hidden = i <= 0;
 		$('photoNext').hidden = i >= slides.length - 1;
 		if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
+		fitPhoto();
 		hold('dialog', true);
 	}
+	// 手機（上下排列）：照片高度 = 畫面高度扣掉標題列、說明、按鈕、日期，讓整則貼文一打開就全部看得到、不用捲
+	var narrow = window.matchMedia ? matchMedia('(max-width: 768px)') : null;
+	function fitPhoto() {
+		var m = $('photoMedia');
+		if (!narrow || !narrow.matches) { m.style.removeProperty('--fit-h'); return; }
+		var other = ['photoHead', 'photoBody', 'photoFoot'].reduce(function (h, id) { return h + $(id).offsetHeight; }, 0) +
+			dlg.querySelector('.ig-actions').offsetHeight;
+		m.style.setProperty('--fit-h', Math.max(160, Math.floor(window.innerHeight * .94 - other - 4)) + 'px');
+	}
+	window.addEventListener('resize', function () { if (dlg.open) fitPhoto(); });
 	function showPhoto(i) { if (slides[i]) { openPhoto(i); goTo(i, false); } }
 	$('photoClose').addEventListener('click', function () { dlg.close(); });
 	$('photoPrev').addEventListener('click', function () { showPhoto(dlgIdx - 1); });
 	$('photoNext').addEventListener('click', function () { showPhoto(dlgIdx + 1); });
+	$('photoBody').addEventListener('click', function (e) {
+		var b = e.target.closest('[data-photo]');
+		if (b) showPhoto(+b.getAttribute('data-photo'));
+	});
+	$('photoLike').addEventListener('click', function () {
+		var p = slides[dlgIdx] && slides[dlgIdx].p;
+		if (!p) return;
+		likes[p.src] = !likes[p.src];
+		this.setAttribute('aria-pressed', likes[p.src] ? 'true' : 'false');
+		this.innerHTML = '<i class="' + (likes[p.src] ? 'fa-solid' : 'fa-regular') + ' fa-heart"></i>';
+		this.classList.remove('pop'); void this.offsetWidth; if (likes[p.src]) this.classList.add('pop');
+	});
+	// 分享：手機用系統分享選單，電腦就複製「實驗室生活」的連結
+	$('photoShare').addEventListener('click', function () {
+		var a = slides[dlgIdx] && slides[dlgIdx].album;
+		var url = location.origin + location.pathname + '#Life', title = a ? bi(a.title) : 'CIS Lab';
+		if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); return; }
+		var done = function () { CIS.toast(ui('linkCopied')); };
+		if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, function () { CIS.toast(ui('copyFail')); });
+		else CIS.toast(url);
+	});
 	$('photoDots').addEventListener('click', function (e) {
 		var b = e.target.closest('[data-photo]');
 		if (b) showPhoto(+b.getAttribute('data-photo'));

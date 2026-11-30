@@ -99,10 +99,10 @@
 					var pe = enName(p), main = en && pe ? pe : p.zh, sub = en ? (pe ? p.zh : '') : pe;
 					var av = p.photo
 						? '<img class="avatar" src="' + esc(p.photo) + '" alt="" loading="lazy">'
-						: '<span class="avatar" style="--g:' + grad + '" aria-hidden="true">' + esc(avatarText(p.zh)) + '</span>';
+						: '<span class="avatar notranslate" translate="no" style="--g:' + grad + '" aria-hidden="true">' + esc(avatarText(p.zh)) + '</span>';
 					return '<li><button type="button" class="member" data-person="m:' + idx + '" aria-haspopup="dialog">' + av +
-						'<span class="member-name">' + esc(main) + '</span>' +
-						(sub ? '<span class="member-en">' + esc(sub) + '</span>' : '') +
+						'<span class="member-name notranslate" translate="no">' + esc(main) + '</span>' +
+						(sub ? '<span class="member-en notranslate" translate="no">' + esc(sub) + '</span>' : '') +
 						(p.coadvisor ? '<span class="co-badge"><i class="fa-solid fa-handshake"></i>' + ui('coBadge') + '</span>' : '') +
 						'</button></li>';
 				}).join('') + '</ul></div>';
@@ -210,13 +210,13 @@
 							var pe = enName(p), main = en && pe ? pe : p.zh, sub = en ? (pe ? p.zh : '') : pe;
 							// 英文名的連字號換成不斷行的連字號：放不下時只在空格處換行（例如 Carlomagno Amaya Flores）
 							var nb = function (v) { return esc(v).replace(/-/g, '\u2011'); };
-							var inner = '<span class="avatar avatar--sm" aria-hidden="true">' + esc(avatarText(p.zh)) + '</span>' +
+							var inner = '<span class="avatar avatar--sm notranslate" translate="no" aria-hidden="true">' + esc(avatarText(p.zh)) + '</span>' +
 								// 學位標記放在中文名字那一行（中文名字短，英文名才有完整寬度）
 								(en && sub
-									? '<span class="alum-text"><span class="alum-name alum-name--latin">' + nb(main) + '</span>' +
-										'<span class="alum-line"><span class="alum-en">' + esc(sub) + '</span>' + degBadge(p) + '</span></span>'
-									: '<span class="alum-text"><span class="alum-line"><span class="alum-name">' + esc(main) + '</span>' + degBadge(p) + '</span>' +
-										(sub ? '<span class="alum-en">' + nb(sub) + '</span>' : '') + '</span>');
+									? '<span class="alum-text"><span class="alum-name alum-name--latin notranslate" translate="no">' + nb(main) + '</span>' +
+										'<span class="alum-line"><span class="alum-en notranslate" translate="no">' + esc(sub) + '</span>' + degBadge(p) + '</span></span>'
+									: '<span class="alum-text"><span class="alum-line"><span class="alum-name notranslate" translate="no">' + esc(main) + '</span>' + degBadge(p) + '</span>' +
+										(sub ? '<span class="alum-en notranslate" translate="no">' + nb(sub) + '</span>' : '') + '</span>');
 							p.grad = eraGradient(era, ei);
 							var idx = alumShown.push(p) - 1;
 							return '<li><button type="button" class="alum-chip has-info" data-person="a:' + idx + '" aria-haspopup="dialog">' + inner + '</button></li>';
@@ -303,6 +303,12 @@
 		return '<span>' + esc(m[1]) + ' AT ' + esc(m[2]) + '</span> <button type="button" class="copy-btn" data-copy-user="' + esc(m[1]) + '" data-copy-domain="' + esc(m[2]) + '"><i class="fa-regular fa-copy"></i>' + ui('copyShort') + '</button>';
 	}
 
+	// 共指教授等文字裡的人名不給 Google 翻譯（例如「邱德泉 教授」「Prof. Te-Chuan Chiu」）
+	function keepNames(html) {
+		return String(html)
+			.replace(/([\u4e00-\u9fff]{2,4})(\s*)(教授|老師|博士)/g, '<span class="notranslate" translate="no">$1</span>$2$3')
+			.replace(/\b((?:Prof|Dr)\.\s+[A-Z][A-Za-z-]+(?:\s+[A-Z][A-Za-z-]+)+)/g, '<span class="notranslate" translate="no">$1</span>');
+	}
 	function openPerson(k, i) {
 		var list = personList(k), p = list[i];
 		if (!p) return;
@@ -324,15 +330,15 @@
 
 		var h = '<div class="dlg-head">' +
 			(p.photo ? '<img class="avatar" src="' + esc(p.photo) + '" alt="">'
-				: '<span class="avatar" style="--g:' + (p.grad || ERA_GRADIENTS[0]) + '" aria-hidden="true">' + esc(avatarText(p.zh)) + '</span>') +
-			'<div><h2 id="alumDlgName">' + esc(main) + '</h2>' + (sub ? '<p class="dlg-en">' + esc(sub) + '</p>' : '') +
+				: '<span class="avatar notranslate" translate="no" style="--g:' + (p.grad || ERA_GRADIENTS[0]) + '" aria-hidden="true">' + esc(avatarText(p.zh)) + '</span>') +
+			'<div><h2 id="alumDlgName" class="notranslate" translate="no">' + esc(main) + '</h2>' + (sub ? '<p class="dlg-en notranslate" translate="no">' + esc(sub) + '</p>' : '') +
 			'<p class="dlg-tags">' + tags + '</p></div></div>';
 
 		// 共同指導（例如清大資工共指的博士生）
 		if (p.coadvisor) {
 			h += '<div class="co-box"><i class="fa-solid fa-handshake"></i><div>' +
 				'<b>' + ui(isAlum ? 'coTitleAlum' : 'coTitle') + '</b>' +
-				'<p>' + ui(isAlum ? 'coWith' : 'coMain') + mdInline(bi(p.coadvisor)) + '</p>' +
+				'<p>' + ui(isAlum ? 'coWith' : 'coMain') + keepNames(mdInline(bi(p.coadvisor))) + '</p>' +
 				'<p class="muted">' + ui('coTail') + '</p></div></div>';
 		}
 
@@ -415,7 +421,16 @@
 		if (!card) return;
 		var MAX = 14;   // 最大傾斜角度
 		function set(k, v) { card.style.setProperty(k, v); }
+		// 每個畫面只更新一次（手機的 touchmove 很密，每次都重畫反光會卡）
+		var pending = null, raf = 0;
 		function move(e) {
+			pending = { x: e.clientX, y: e.clientY };
+			if (!raf) raf = requestAnimationFrame(apply);
+		}
+		function apply() {
+			raf = 0;
+			if (!pending) return;
+			var e = { clientX: pending.x, clientY: pending.y }; pending = null;
 			var r = card.getBoundingClientRect();
 			var x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
 			var y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
@@ -429,6 +444,7 @@
 			card.classList.add('is-active');
 		}
 		function reset() {
+			pending = null; if (raf) { cancelAnimationFrame(raf); raf = 0; }
 			card.classList.remove('is-active');
 			set('--rx', '0deg'); set('--ry', '0deg');
 			set('--mx', '50%'); set('--my', '50%'); set('--hyp', '0');
@@ -525,11 +541,14 @@
 		function flipBy(dir) { if (!busy && stage.open) setAngle(Math.round(angle / 180) * 180 + 180 * dir, true); }
 		fly.addEventListener('pointerdown', function (e) {
 			if (busy || e.button > 0) return;
-			drag = { id: e.pointerId, x0: e.clientX, a0: angle, moved: false, lx: e.clientX, lt: e.timeStamp, v: 0 };
+			drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, t0: e.timeStamp, a0: angle, moved: false, lx: e.clientX, lt: e.timeStamp, v: 0,
+				touch: e.pointerType !== 'mouse' };
 		});
 		fly.addEventListener('pointermove', function (e) {
 			if (!drag || e.pointerId !== drag.id) return;
 			var dx = e.clientX - drag.x0;
+			// 觸控：手指滑動是用來看閃光（交給 attachHolo），快速左右滑一下才翻面（在放開時判斷）
+			if (drag.touch) { if (Math.hypot(dx, e.clientY - drag.y0) > 10) drag.moved = true; return; }
 			if (!drag.moved && Math.abs(dx) < 6) return;
 			if (!drag.moved) {
 				drag.moved = true;
@@ -547,6 +566,15 @@
 			var d = drag; drag = null;
 			fly.classList.remove('is-dragging');
 			if (!d.moved) { if (e.type === 'pointerup') flipBy(1); return; }   // 沒拖動 = 點一下
+			if (d.touch) {
+				var sx = e.clientX - d.x0, sy = e.clientY - d.y0, st = e.timeStamp - d.t0;
+				if (e.type === 'pointerup' && Math.abs(sx) > 50 && Math.abs(sx) > Math.abs(sy) * 1.5 && st < 400) {
+					dragEndAt = Date.now();
+					if ($('bigCard').resetHolo) $('bigCard').resetHolo();
+					flipBy(sx > 0 ? 1 : -1);
+				}
+				return;
+			}
 			dragEndAt = Date.now();   // 拖完放開時滑鼠可能在卡片外，接著的 click 不能當成「點旁邊收回」
 			var snap = Math.round(angle / 180) * 180;
 			if (Math.abs(d.v) > .45 && Math.abs(angle - d.a0) < 270) {             // 甩動：往甩的方向翻到下一面

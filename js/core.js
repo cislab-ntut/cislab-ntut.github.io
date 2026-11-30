@@ -53,7 +53,7 @@
 	}
 
 	// 語言下拉選單：按鈕顯示目前的語言，點一下（或滑鼠移上去）往下展開
-	var LANG_CODES = { zh: 'TW', en: 'EN', ja: 'JP' };
+	var LANG_CODES = { zh: 'TW', en: 'EN', ja: 'JA' };
 	function setLangOpen(open, focusItem) {
 		var menu = $('langMenu'), btn = $('langBtn');
 		if (!menu) return;

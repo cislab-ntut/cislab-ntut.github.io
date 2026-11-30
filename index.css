@@ -279,11 +279,12 @@ nav .container {
 .tool-btn:hover { border-color: var(--accent); }
 .tool-btn:active { transform: scale(.94); }
 
-/* 語言下拉選單：TW / EN / JP */
+/* 語言下拉選單：TW / EN / JA
+   樣式：地球圖示＋目前語言縮寫，清單裡用英文縮寫標籤（不用國旗） */
 .lang-menu { position: relative; }
 .lang-btn { gap: 6px; }
-.lang-btn .fa-language { color: var(--text-soft); }
-.lang-cur { letter-spacing: .03em; }
+.lang-btn .fa-globe { color: var(--text-soft); font-size: 15px; }
+.lang-cur { min-width: 22px; letter-spacing: .06em; font-weight: 800; }
 .lang-caret { font-size: 10px; color: var(--text-soft); transition: transform .2s ease; }
 .lang-menu.is-open .lang-caret { transform: rotate(180deg); }
 .lang-list {
@@ -291,21 +292,22 @@ nav .container {
 	top: calc(100% + 8px);
 	right: 0;
 	z-index: 120;
-	min-width: 168px;
+	width: 240px;
 	margin: 0;
-	padding: 6px;
+	padding: 8px;
 	list-style: none;
 	border: 1px solid var(--tint-line);
+	border-top: 3px solid var(--accent);
 	border-radius: 14px;
 	background: var(--surface);
-	box-shadow: 0 14px 34px rgba(40, 10, 30, .22);
+	box-shadow: 0 18px 40px rgba(40, 10, 30, .22);
 	opacity: 0;
 	visibility: hidden;
 	transform: translateY(-6px);
 	transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
 }
 /* 滑鼠移上去或點一下就往下展開；按鈕和清單之間留一段透明橋，滑鼠移過去不會關掉 */
-.lang-list::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
+.lang-list::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
 .lang-menu.is-open .lang-list {
 	opacity: 1;
 	visibility: visible;
@@ -316,26 +318,48 @@ nav .container {
 	.lang-menu:hover .lang-list { opacity: 1; visibility: visible; transform: none; transition: opacity .18s ease, transform .18s ease, visibility 0s; }
 	.lang-menu:hover .lang-caret { transform: rotate(180deg); }
 }
+.lang-title { margin: 2px 8px 8px; color: var(--text-soft); font-size: 12px; font-weight: 700; letter-spacing: .04em; }
 .lang-list button {
 	display: flex;
 	align-items: center;
-	gap: 10px;
+	gap: 12px;
 	width: 100%;
-	padding: 8px 10px;
+	min-height: 42px;
+	padding: 6px 10px;
 	border: 0;
-	border-radius: 9px;
+	border-radius: 10px;
 	background: transparent;
 	color: var(--text);
 	font: inherit;
 	font-size: 14px;
+	font-weight: 600;
 	text-align: left;
 	cursor: pointer;
+	transition: background .15s;
 }
-.lang-list button b { min-width: 24px; font-size: 12px; letter-spacing: .03em; color: var(--text-soft); }
+/* 英文縮寫標籤（取代國旗） */
+.lang-list button b {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 38px;
+	height: 26px;
+	border-radius: 6px;
+	background: var(--tint);
+	color: var(--accent);
+	font-family: system-ui, "Segoe UI", Arial, sans-serif;
+	font-size: 12px;
+	font-weight: 800;
+	letter-spacing: .08em;
+}
+.lang-list button span { flex: 1; min-width: 0; }
 .lang-list button:hover, .lang-list button:focus-visible { background: var(--tint); }
-.lang-list button[aria-checked="true"] { color: var(--accent); font-weight: bold; }
-.lang-list button[aria-checked="true"] b { color: var(--accent); }
+.lang-list button[aria-checked="true"] { background: var(--tint); color: var(--accent); }
+.lang-list button[aria-checked="true"] b { background: var(--accent); color: #fff; }
 .lang-list button[aria-checked="true"]::after { content: "\f00c"; font: var(--fa-font-solid); font-size: 12px; margin-left: auto; }
+@media (max-width: 480px) { .lang-list { width: min(240px, calc(100vw - 24px)); } }
+
 
 /* 日文模式改用日文字型，漢字字形才會是日本的寫法 */
 html[lang="ja"] body {
@@ -1059,12 +1083,58 @@ header.page-head {
 	--lock: #ec8c69;
 }
 .ig-who { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
-.ig-who b { font-size: 15px; }
-.ig-who a { color: var(--text-soft); font-size: 13px; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ig-who b { font-size: 17px; }
+.ig-who a { color: var(--text-soft); font-size: 14px; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ig-who a:hover { color: var(--accent); text-decoration: underline; }
-.ig-body { flex: 1; padding: 14px 16px; overflow-y: auto; font-size: 15px; line-height: 1.6; }
+.ig-body { position: relative; flex: 1; padding: 18px 20px; overflow-y: auto; font-size: 17px; line-height: 1.6; isolation: isolate; }
+/* 說明區空白處淡淡的實驗室 Logo 浮水印 */
+.ig-body::after {
+	content: '';
+	position: absolute;
+	right: 14px;
+	bottom: 12px;
+	z-index: -1;
+	width: 120px;
+	aspect-ratio: 302 / 288;
+	background: currentColor;
+	opacity: .05;
+	-webkit-mask: url(image/logo/logo-mark.svg) center / contain no-repeat;
+	mask: url(image/logo/logo-mark.svg) center / contain no-repeat;
+	pointer-events: none;
+}
+/* 貼文文字：活動名稱大一點另起一行，照片說明、hashtag 跟著放大 */
+.ig-title { margin: 0 0 6px; font-size: 20px; font-weight: 800; line-height: 1.35; }
+.ig-caption { margin: 0; font-size: 17px; line-height: 1.6; }
+/* 這本相簿的縮圖 */
+.ig-thumbs { margin-top: 20px; }
+.ig-thumbs h4 { margin: 0 0 8px; color: var(--text-soft); font-size: 13px; font-weight: 700; letter-spacing: .08em; }
+.ig-thumbs div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ig-thumbs button { padding: 0; border: 0; border-radius: 8px; overflow: hidden; aspect-ratio: 1; background: var(--line); cursor: pointer; opacity: .75; transition: opacity .2s, transform .2s; }
+.ig-thumbs button:hover, .ig-thumbs button[aria-current="true"] { opacity: 1; }
+.ig-thumbs button[aria-current="true"] { outline: 2px solid var(--accent); outline-offset: 1px; }
+.ig-thumbs img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* 按讚／分享 */
+.ig-actions { display: flex; gap: 4px; padding: 6px 10px; border-top: 1px solid var(--line); }
+.ig-act {
+	display: grid;
+	place-items: center;
+	width: 38px;
+	height: 38px;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--text);
+	font-size: 21px;
+	cursor: pointer;
+	transition: color .2s, background .2s;
+}
+.ig-act:hover { background: var(--line); }
+.ig-like[aria-pressed="true"] { color: #ed4956; }
+.ig-like.pop i { animation: like-pop .45s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes like-pop { 0% { transform: scale(.6); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .ig-like.pop i { animation: none; } }
 .ig-body b { margin-right: 4px; }
-.ig-tags { margin-top: 6px; color: #3d7bd6; font-size: 14px; }
+.ig-tags { margin-top: 10px; color: #3d7bd6; font-size: 16px; }
 [data-theme="dark"] .ig-tags { color: #8fb5ff; }
 .ig-foot {
 	display: flex;
@@ -1074,7 +1144,7 @@ header.page-head {
 	padding: 12px 16px;
 	border-top: 1px solid var(--line);
 	color: var(--text-soft);
-	font-size: 13px;
+	font-size: 15px;
 	font-variant-numeric: tabular-nums;
 	letter-spacing: .02em;
 }
@@ -1278,7 +1348,7 @@ header.page-head {
 	color: #fff;
 }
 .card-stage[open] { display: block; }
-.card-stage::backdrop { background: rgba(18, 10, 28, .78); backdrop-filter: blur(6px); }
+.card-stage::backdrop { background: rgba(18, 10, 28, .82); }   /* 不用 backdrop-filter 模糊：整頁模糊加上旋轉光芒，放大卡片時會掉幀 */
 body:has(.card-stage[open]) { overflow: hidden; }
 .card-rays {
 	position: absolute;
@@ -1287,11 +1357,19 @@ body:has(.card-stage[open]) { overflow: hidden; }
 	width: 170vmax;
 	height: 170vmax;
 	margin: -85vmax 0 0 -85vmax;
-	background: repeating-conic-gradient(from 0deg, rgba(255, 228, 120, .3) 0deg 5deg, transparent 5deg 15deg);
 	-webkit-mask: radial-gradient(circle, #000 0%, rgba(0, 0, 0, .55) 18%, transparent 45%);
 	mask: radial-gradient(circle, #000 0%, rgba(0, 0, 0, .55) 18%, transparent 45%);
 	pointer-events: none;
-	animation: rays-in .9s ease-out both, rays-spin 24s linear infinite;
+	animation: rays-in .9s ease-out both;
+}
+/* 光芒：外層的淡出遮罩不動，只轉裡面這層，GPU 直接旋轉現成的圖，不用每格重畫 */
+.card-rays::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: repeating-conic-gradient(from 0deg, rgba(255, 228, 120, .3) 0deg 5deg, transparent 5deg 15deg);
+	animation: rays-spin 24s linear infinite;
+	will-change: transform;
 }
 @keyframes rays-in { from { opacity: 0; transform: scale(.4); } }
 @keyframes rays-spin { to { rotate: 360deg; } }
@@ -1329,6 +1407,13 @@ body:has(.card-stage[open]) { overflow: hidden; }
 	box-shadow: 0 30px 70px rgba(0, 0, 0, .5), 0 0 40px rgba(253, 200, 48, .35);
 }
 .card-front.holo-card { width: 100%; flex: none; }
+/* 放大的卡片要滑順：
+   - 自己的內容不需要 3D（transform-style: flat），傾斜用獨立圖層（will-change），不會每格重畫整張卡
+   - 反光、光點各自一個圖層，移動時不會連帶重畫外面 70px 模糊的大陰影
+   - 滑鼠移上去時陰影不再變大變小（大面積模糊陰影做動畫很耗效能） */
+.card-front.holo-card { transform-style: flat; will-change: transform; }
+.card-front.holo-card.is-active { box-shadow: 0 30px 70px rgba(0, 0, 0, .5), 0 0 40px rgba(253, 200, 48, .35); transition: transform .08s linear; }
+.card-front .holo-shine, .card-front .holo-glare { will-change: transform; transform: translateZ(0); }
 /* 卡背：參考集換式卡牌背面——深藍外框、藍白漩渦、中央亮面圓徽、上下黃字藍邊的字標（下面那個倒過來）；Logo 本身不變 */
 .card-back {
 	transform: rotateY(180deg);
@@ -1362,6 +1447,8 @@ body:has(.card-stage[open]) { overflow: hidden; }
 }
 .cb-swirl::before { content: ''; inset: 8%; opacity: .7; transform: rotate(40deg) skewY(18deg); animation-direction: reverse; animation-duration: 55s; }
 @keyframes cb-spin { to { rotate: 360deg; } }
+/* 看正面時卡背的漩渦先暫停，不然模糊圖層一直重畫，手機上正面的閃光會卡 */
+.card-fly:not(.is-back):not(.is-dragging) .cb-swirl, .card-fly:not(.is-back):not(.is-dragging) .cb-swirl::before { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .cb-swirl, .cb-swirl::before { animation: none; } }
 /* 黃色字標＋藍色描邊（描邊用外層的 drop-shadow，因為字標本身是 mask） */
 .cb-word {
@@ -2295,11 +2382,12 @@ footer .container {
 	.album-chip { max-width: 220px; }
 	.achieve-links { grid-template-columns: 1fr; gap: 10px; }
 	.achieve-card { padding: 14px 16px; }
-	.alum-dialog.photo-dialog { width: 100%; max-width: none; max-height: 94vh; }
-	.ig-post { flex-direction: column; overflow-y: auto; padding-bottom: env(safe-area-inset-bottom); }
+	.alum-dialog.photo-dialog { width: 100%; max-width: none; max-height: 94vh; max-height: 94dvh; }
+	/* 一打開就看得到全部內容、不用捲：照片高度 = 畫面高度扣掉上下文字（--fit-h 由 gallery.js 量好），照片等比例縮小置中 */
+	.ig-post { flex-direction: column; overflow: hidden; padding-bottom: env(safe-area-inset-bottom); }
 	.ig-head { order: -1; }
-	.ig-media { flex: 0 0 auto; width: 100%; min-width: 0; max-width: none; height: auto; }
-	.photo-big { height: auto; }   /* 手機上照片撐滿整個寬度（直式照片就往下捲） */
+	.ig-media { flex: 0 0 auto; width: min(100%, calc(var(--fit-h, 62vh) * var(--r, 1))); min-width: 0; max-width: none; align-self: center; background: transparent; }
+	.photo-big { height: 100%; }
 	.ig-side { display: contents; }
 	.ig-body { flex: 0 0 auto; overflow: visible; padding-bottom: 4px; }
 	.ig-foot { border-top: 0; padding-bottom: 18px; }
@@ -2374,7 +2462,7 @@ footer .container {
 	.ticker-group + .ticker-group { display: none; }
 	.holo-card { transform: none !important; }
 	.holo-shine { animation: none; }
-	.card-rays { animation: none; opacity: .6; }
+	.card-rays, .card-rays::before { animation: none; } .card-rays { opacity: .6; }
 	.card-spark { display: none; }
 	.member:hover, .gallery figure:hover img, .slide:hover img, .album-chip:hover, .achieve-card:hover { transform: none; }
 	.car-track { scroll-behavior: auto; }
