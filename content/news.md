@@ -26,20 +26,20 @@ English body（選填；沒寫時英文模式顯示中文內文）
   - 新消息加在最上面或任何位置都可以，網頁會自動依「置頂 → 日期」排序。
 -->
 
-## 115 年度入學實驗室新生已經額滿了！ // Lab admissions for the 2026 academic year are now full! // 2026年度入学の研究室新入生は定員に達しました！
-date: 2026-09-15
+## 116 年度入學實驗室新生已經額滿了！ // Lab admissions for the 2027 academic year are now full! // 2027年度入学の研究室新入生は定員に達しました！
+date: 2026-12-28
 pin: true
 
-感謝各位同學對實驗室的關注，115 年度入學的名額已經全數額滿。
+感謝各位同學對實驗室的關注，116 年度入學的名額已經全數額滿。
 
 對密碼學、資訊安全或隱私強化技術有興趣的同學，歡迎持續關注下一年度的消息，也可以先看看我們的[研究計畫](index.html#Project)與[論文發表](achievements.html#Publications)！
 
 --- English ---
-Thank you for your interest in the lab. All openings for students entering in the 2026 academic year have been filled.
+Thank you for your interest in the lab. All openings for students entering in the 2027 academic year have been filled.
 
 If you are interested in cryptography, information security, or privacy-enhancing technologies, stay tuned for next year's updates, and take a look at our [research projects](index.html#Project) and [publications](achievements.html#Publications) in the meantime!
 
 --- 日本語 ---
-研究室に関心をお寄せいただきありがとうございます。2026年度入学の募集枠はすべて埋まりました。
+研究室に関心をお寄せいただきありがとうございます。2027年度入学の募集枠はすべて埋まりました。
 
 暗号、情報セキュリティ、プライバシー強化技術に興味のある方は、来年度のお知らせをお待ちください。それまでに[研究プロジェクト](index.html#Project)や[論文](achievements.html#Publications)もぜひご覧ください！
