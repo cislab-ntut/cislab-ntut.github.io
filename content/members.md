@@ -66,6 +66,10 @@
   ORCID: 0009-0000-0678-5847
 - 馬永霖 | Yung-Lin Ma
   ORCID: 0009-0002-1998-6220
+- 黃世杰 | SHI-JIE NG
+  ORCID: 0009-0003-2854-9281
+  共指: 國立清華大學 資訊工程學系 邱德泉 教授 // Prof. Te-Chuan Chiu, Department of Computer Science, National Tsing Hua University
+
 
 ## AIS3 助理 | AIS3 assistants | AIS3 アシスタント
 - 陳盈億 | Ying-Yi Chen
