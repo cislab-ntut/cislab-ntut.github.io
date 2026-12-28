@@ -65,10 +65,6 @@
   ORCID: 0009-0002-0742-3033
   論文: 基於混淆布隆過濾器的無密文膨脹偽底加密 // Ciphertext-size preserving False-Bottom Encryption from Garbled Bloom Filters
   論文連結: https://hdl.handle.net/11296/yhn26m
-- 李宜鴻 | Yi-Hong Li
-  論文: 結合機器學習與共識投票機制防禦 RAG 知識庫投毒攻擊之框架 // A Machine-Learning Consensus-Voting Defense System against Knowledge-Base Poisoning in Retrieval-Augmented Generation
-  論文連結: https://hdl.handle.net/11296/37m4j6
-  共指: 國立臺北科技大學 資訊工程系 孫勤昱 教授 // Prof. Chin-Yu Sun, Department of Computer Science and Information Engineering, National Taipei University of Technology
 - 吳仲霖 | Chung-Lin Wu
   ORCID: 0009-0006-7392-1603
   論文: 基於雙流指標學習之高噪音工業物聯網聲學異常檢測和深度偽造防護 // Acoustic Anomaly Detection and Deepfake-Defense Evaluation Based on Dual-Stream Metric Learning in High-Noise Industrial IoT Environments
