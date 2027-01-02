@@ -163,18 +163,20 @@ a { color: inherit; }
 	right: 0;
 	height: 50%;
 	border: 5px solid #14192b;
+	border-bottom-width: 4px;
 	animation: pre-open-top .35s ease-in .86s forwards;
 }
 .pre-ball i:nth-child(1) { top: 0; border-radius: 60px 60px 0 0; background: linear-gradient(#f0566c, #d8344c); }
-.pre-ball i:nth-child(2) { bottom: 0; border-top-width: 3px; border-radius: 0 0 60px 60px; background: #f6f2f8; animation-name: pre-open-bottom; }
+.pre-ball i:nth-child(2) { bottom: 0; border-width: 4px 5px 5px; border-radius: 0 0 60px 60px; background: #f6f2f8; animation-name: pre-open-bottom; }
 .pre-ball i:nth-child(2)::before {
 	content: "";
 	position: absolute;
 	left: 50%;
-	top: -19px;
-	width: 34px;
-	height: 34px;
-	margin-left: -17px;
+	top: -26px;   /* 圓心對準球心：半徑 22 + 上邊框 4 */
+	box-sizing: border-box;
+	width: 44px;
+	height: 44px;
+	margin-left: -22px;
 	border: 5px solid #14192b;
 	border-radius: 50%;
 	background: #fff;
