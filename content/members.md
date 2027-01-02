@@ -19,7 +19,7 @@
 英文名也會用來在「論文發表」中自動標示實驗室成員。
 -->
 
-## 博班修煉 | Ph.D. students, still in training | 博士課程で修行中
+## 博班修煉 | Ph.D. students, still in training | 博士課程で修行中 | Pelajar PhD, masih berlatih
 - 張震凡 | Chen-Fan Chang
   GitHub: fan0723
   ORCID: 0000-0003-1804-7934
@@ -43,7 +43,7 @@
   共指: 國立清華大學 資訊工程學系 沈之涯 教授 // Prof. Chih-Ya Shen, Department of Computer Science, National Tsing Hua University
   共指網頁: https://www.cs.nthu.edu.tw/~chihya/
 
-## 老鳥拼命（碩二含以上） | Veterans going all out (M.S. year 2+) | ベテラン奮闘中（修士2年以上）
+## 老鳥拼命（碩二含以上） | Veterans going all out (M.S. year 2+) | ベテラン奮闘中（修士2年以上） | Senior berjuang habis-habisan (Sarjana tahun 2+)
 - 高振皓 | Chen-Hao Kao
   ORCID: 0009-0006-8449-8492
 - 鄭丞皓 | Cheng-Hao Cheng
@@ -61,7 +61,7 @@
 - 徐瑋辰 | Wei-Chen Xu
   ORCID: 0009-0004-5535-6650
 
-## 菜鳥努力（碩一） | Rookies working hard (M.S. year 1) | 新人がんばり中（修士1年）
+## 菜鳥努力（碩一） | Rookies working hard (M.S. year 1) | 新人がんばり中（修士1年） | Orang baharu berusaha gigih (Sarjana tahun 1)
 - 范姜芷妤 | Tzu-Yu Fan Chiang
   ORCID: 0009-0006-3566-9320
 - 徐瑜彤 | Yu-Tong Syu
@@ -78,6 +78,6 @@
   共指網頁: https://theochiu.wixsite.com/nthucs
 
 
-## 強大支援（AIS3 助理） | Mighty support (AIS3 assistants) | 頼れるサポート（AIS3 アシスタント）
+## 強大支援（AIS3 助理） | Mighty support (AIS3 assistants) | 頼れるサポート（AIS3 アシスタント） | Sokongan hebat (pembantu AIS3)
 - 陳盈億 | Ying-Yi Chen
 - 張凱傑 | Kai-Chieh Chang

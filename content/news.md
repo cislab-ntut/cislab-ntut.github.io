@@ -4,7 +4,7 @@
 
 每則消息的格式：
 
-## 中文標題 // English title // 日本語タイトル（日文可省略）
+## 中文標題 // English title // 日本語タイトル // Tajuk Melayu（日文、馬來文可省略）
 date: 2026-09-15          → 日期（必填，越新排越前面）
 pin: true                 → 選填，置頂；不置頂就不寫或寫 false
 link: https://...         → 選填，相關連結（站內可寫 index.html#Members、achievements.html#Publications）
@@ -19,6 +19,9 @@ English body（選填；沒寫時英文模式顯示中文內文）
 --- 日本語 ---
 日本語の本文（選填；沒寫時日文模式顯示英文內文，英文也沒寫就顯示中文）
 
+--- Melayu ---
+Kandungan dalam Bahasa Melayu（選填；沒寫時馬來文模式顯示英文內文）
+
 規則：
   - 有內文的消息，點標題會跳出彈窗顯示內文。
   - 沒有內文但有 link 的消息，點標題直接開啟連結。
@@ -26,7 +29,7 @@ English body（選填；沒寫時英文模式顯示中文內文）
   - 新消息加在最上面或任何位置都可以，網頁會自動依「置頂 → 日期」排序。
 -->
 
-## 116 年度入學實驗室新生已經額滿了！ // Lab admissions for the 2027 academic year are now full! // 2027年度入学の研究室新入生は定員に達しました！
+## 116 年度入學實驗室新生已經額滿了！ // Lab admissions for the 2027 academic year are now full! // 2027年度入学の研究室新入生は定員に達しました！ // Kemasukan makmal bagi tahun akademik 2027 telah penuh!
 date: 2026-12-28
 pin: true
 
@@ -44,7 +47,12 @@ If you are interested in cryptography, information security, or privacy-enhancin
 
 暗号、情報セキュリティ、プライバシー強化技術に興味のある方は、来年度のお知らせをお待ちください。それまでに[研究プロジェクト](index.html#Project)や[論文](achievements.html#Publications)もぜひご覧ください！
 
-## 2026 AIS3 Club 社團幹部訓練 // 2026 AIS3 Club Officer Training // 2026 AIS3 Club サークル幹部研修
+--- Melayu ---
+Terima kasih atas minat anda terhadap makmal kami. Semua tempat bagi pelajar yang mendaftar pada tahun akademik 2027 telah diisi.
+
+Jika anda berminat dengan kriptografi, keselamatan maklumat atau teknologi peningkatan privasi, nantikan pengumuman tahun depan. Sementara itu, lihatlah [projek penyelidikan](index.html#Project) dan [penerbitan](achievements.html#Publications) kami!
+
+## 2026 AIS3 Club 社團幹部訓練 // 2026 AIS3 Club Officer Training // 2026 AIS3 Club サークル幹部研修 // Latihan Pemimpin AIS3 Club 2026
 date: 2026-08-18
 
 2026 AIS3 Club 社團幹部訓練全面升級，擴大舉辦北部及中部場！讓各地社團可依照各自狀況選擇區域參與。
@@ -97,7 +105,24 @@ To register, scan the QR code on the event poster and fill in the form.
 
 お申し込みは、イベントポスターのQRコードを読み取り、申込フォームにご記入ください。
 
-## 第十一屆 AIS3 好厲駭徵選活動倒數 1 週！ // One week left to apply for the 11th AIS3 好厲駭 mentorship program! // 第11回 AIS3 好厲駭 募集締切まであと1週間！
+--- Melayu ---
+Latihan Pemimpin AIS3 Club 2026 telah dinaik taraf dan diperluas, dengan sesi di utara dan tengah Taiwan, supaya setiap kelab dapat memilih kawasan yang paling sesuai.
+
+**Sesi utara: Sabtu, 12 September 2026**
+
+- Masa: 9:30–17:00
+- Tempat: GIS Convention Center, Taipei Tech
+- Aktiviti: perkongsian komuniti, perkongsian penggubalan dan penyelesaian soalan CTF, jalinan hubungan serantau
+
+**Sesi tengah: Sabtu, 19 September 2026**
+
+- Masa: 9:30–17:00
+- Tempat: GIS Convention Center, Wuri
+- Aktiviti: perkongsian komuniti, reka bentuk dan pelaksanaan aktiviti promosi keselamatan siber, jalinan hubungan serantau
+
+Untuk mendaftar, imbas kod QR pada poster acara dan isi borang.
+
+## 第十一屆 AIS3 好厲駭徵選活動倒數 1 週！ // One week left to apply for the 11th AIS3 好厲駭 mentorship program! // 第11回 AIS3 好厲駭 募集締切まであと1週間！ // Tinggal seminggu untuk memohon program bimbingan AIS3 好厲駭 ke-11!
 date: 2026-07-24
 
 教育部跨領域資訊通訊安全人才培育計畫「第十一屆 **AIS3 好厲駭** 徵選活動」倒數 1 週！把握最後機會，立即報名！
@@ -153,7 +178,25 @@ AIS3 好厲駭で、セキュリティの道をさらに先へ！
 
 お問い合わせ：[service@ais3.org](mailto:service@ais3.org)
 
-## 115 年度新型態高中職資安課程（Junior AIS3）開放報名 // Registration open: 2026 Junior AIS3 security course for high school students // 2026年度 高校生向けセキュリティ講座（Junior AIS3）申込受付開始
+--- Melayu ---
+Tinggal seminggu lagi untuk memohon **AIS3 好厲駭** ke-11, sebahagian daripada program pembangunan bakat keselamatan maklumat rentas bidang Kementerian Pendidikan Taiwan. Jangan lepaskan peluang terakhir ini!
+
+- **Latihan lanjutan**: sekurang-kurangnya satu kursus amali setiap bulan
+- **Bimbingan mentor**: tentukan topik penyelidikan bersama mentor dan berlatih secara perantisan
+
+AIS3 好厲駭 membantu anda melangkah lebih jauh dalam bidang keselamatan siber!
+
+**Tarikh penting**
+
+- Permohonan: Isnin, 1 Jun 2026, 10:00 – Jumaat, 31 Julai 2026, 18:00
+- Notis penerimaan: Isnin, 17 Ogos 2026
+- Majlis pelancaran dan pertemuan AIS3 好厲駭 ke-11: Sabtu, 29 Ogos 2026
+
+Penyelia: Department of Information and Technology Education, Kementerian Pendidikan | Penganjur: pejabat promosi program pembangunan bakat | Penganjur bersama: jabatan sains komputer National Taiwan University of Science and Technology dan National Ilan University
+
+Hubungi: [service@ais3.org](mailto:service@ais3.org)
+
+## 115 年度新型態高中職資安課程（Junior AIS3）開放報名 // Registration open: 2026 Junior AIS3 security course for high school students // 2026年度 高校生向けセキュリティ講座（Junior AIS3）申込受付開始 // Pendaftaran dibuka: Kursus keselamatan siber Junior AIS3 2026 untuk pelajar sekolah menengah atas
 date: 2026-06-08
 
 教育部跨領域資通訊安全人才培育計畫「**115 年度新型態高中職資安課程（Junior AIS3）**」開放報名！
@@ -200,7 +243,22 @@ Phone: (02)2771-2171 #4278 | Email: [ais3moe@gmail.com](mailto:ais3moe@gmail.com
 
 電話：(02)2771-2171 #4278｜メール：[ais3moe@gmail.com](mailto:ais3moe@gmail.com)
 
-## 115 年度入學實驗室新生已經額滿了！ // Lab admissions for the 2026 academic year are now full! // 2026年度入学の研究室新入生は定員に達しました！
+--- Melayu ---
+Pendaftaran kini dibuka untuk **kursus keselamatan siber Junior AIS3 2026 bagi pelajar sekolah menengah atas**, sebahagian daripada program pembangunan bakat keselamatan maklumat rentas bidang Kementerian Pendidikan Taiwan!
+
+- **Pendaftaran**: Isnin, 8 Jun 2026, 10:00 – Isnin, 6 Julai 2026, 22:00 (serahkan bahan pemilihan semasa mendaftar)
+- **Pengumuman keputusan**: sebelum 20:00, Isnin, 13 Julai 2026
+- **Kursus musim panas**: Selasa, 4 Ogos – Jumaat, 7 Ogos 2026
+- **Topik**: keselamatan web / keselamatan AI / pengenalan CTF
+- **Tempat**: Bilik 104, Delta Building, National Tsing Hua University (No. 101, Sec. 2, Guangfu Rd., East Dist., Hsinchu City)
+
+Kelayakan: pelajar warganegara Taiwan (R.O.C.) yang sedang belajar dan mempunyai asas keselamatan maklumat.
+
+Penyelia: Department of Information and Technology Education, Kementerian Pendidikan | Penganjur: pejabat promosi program pembangunan bakat | Penganjur bersama: Department of Computer Science and Information Engineering, Taipei Tech; Department of Electrical Engineering, National Cheng Kung University; Department of Computer Science and Information Engineering, National Central University; Department of Computer Science, National Tsing Hua University
+
+Telefon: (02)2771-2171 #4278 | E-mel: [ais3moe@gmail.com](mailto:ais3moe@gmail.com)
+
+## 115 年度入學實驗室新生已經額滿了！ // Lab admissions for the 2026 academic year are now full! // 2026年度入学の研究室新入生は定員に達しました！ // Kemasukan makmal bagi tahun akademik 2026 telah penuh!
 date: 2025-09-15
 
 115 年度入學的實驗室名額已經額滿，感謝大家的關注。
@@ -210,3 +268,6 @@ All lab openings for students entering in the 2026 academic year have been fille
 
 --- 日本語 ---
 2026年度入学の研究室の募集枠はすべて埋まりました。関心をお寄せいただきありがとうございました。
+
+--- Melayu ---
+Semua tempat di makmal bagi pelajar yang mendaftar pada tahun akademik 2026 telah diisi. Terima kasih atas minat anda.

@@ -19,7 +19,7 @@
 			var m;
 			if ((m = line.match(/^##\s+(.+)$/)) && !/^###/.test(line)) {
 				var parts = m[1].split(/\s+\|\s+/);
-				sec = { zh: parts[0].trim(), en: (parts[1] || parts[0]).trim(), ja: (parts[2] || '').trim(), items: [], entries: [] };
+				sec = { zh: parts[0].trim(), en: (parts[1] || parts[0]).trim(), ja: (parts[2] || '').trim(), ms: (parts[3] || '').trim(), items: [], entries: [] };
 				sections.push(sec); entry = null;
 			} else if ((m = line.match(/^###\s+(.+)$/))) {
 				if (!sec) { sec = { zh: '', en: '', items: [], entries: [] }; sections.push(sec); }
@@ -84,12 +84,12 @@
 			if (!line) return;
 			if ((m = line.match(/^#\s+(.+)$/))) {
 				var p = m[1].split(/\s+\|\s+/);
-				era = { zh: p[0].trim(), en: (p[1] || p[0]).trim(), ja: (p[2] || '').trim(), years: [] };
+				era = { zh: p[0].trim(), en: (p[1] || p[0]).trim(), ja: (p[2] || '').trim(), ms: (p[3] || '').trim(), years: [] };
 				eras.push(era); yr = null; person = null;
 			} else if ((m = line.match(/^##\s+(.+)$/))) {
 				if (!era) { era = { zh: '', en: '', years: [] }; eras.push(era); }
 				var gp = m[1].split(/\s+\|\s+/);
-				yr = { year: gp[0].trim(), en: (gp[1] || gp[0]).trim(), ja: (gp[2] || '').trim(), people: [] };
+				yr = { year: gp[0].trim(), en: (gp[1] || gp[0]).trim(), ja: (gp[2] || '').trim(), ms: (gp[3] || '').trim(), people: [] };
 				era.years.push(yr); person = null;
 			} else if (!/^\s/.test(raw) && (m = line.match(/^[-*]\s+(.+)$/))) {
 				ensure();
@@ -219,7 +219,7 @@
 	}
 
 	// 區塊名稱（## 中文 | English | 日本語）依目前語系顯示
-	function secName(x) { return CIS.pick(x.zh || x.year, x.en, x.ja); }
+	function secName(x) { return CIS.pick(x.zh || x.year, x.en, x.ja, x.ms); }
 
 	/* 論文、榮譽的筆數（首頁連結卡片用） */
 	function countPubs(doc) { return doc.reduce(function (s, x) { return s + x.entries.length; }, 0); }

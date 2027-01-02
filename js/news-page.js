@@ -22,7 +22,7 @@
 	function matches(p) {
 		if (state.year !== 'all' && yearOf(p) !== state.year) return false;
 		if (state.q) {
-			var hay = [p.title, p.titleEn, p.titleJa, p.body, p.bodyEn, p.bodyJa].join(' ').toLowerCase();
+			var hay = [p.title, p.titleEn, p.titleJa, p.titleMs, p.body, p.bodyEn, p.bodyJa, p.bodyMs].join(' ').toLowerCase();
 			if (hay.indexOf(state.q) < 0) return false;
 		}
 		return true;

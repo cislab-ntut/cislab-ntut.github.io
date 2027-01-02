@@ -1,9 +1,9 @@
 /* ==========================================================
-   語系字典：繁體中文（TW）／English（EN）／日本語（JP）
+   語系字典：繁體中文（TW）／English（EN）／日本語（JP）／Bahasa Melayu（MS）
    - 中文內容直接寫在 index.html（data-i18n 元素的原始內容），
-     程式啟動時會自動記錄下來，所以這裡只需要英文與日文。
-   - 新增翻譯：在 HTML 元素加上 data-i18n="key"，再於下方 EN、JA 補上同名 key。
-     JA 沒寫的 key 會改用英文。
+     程式啟動時會自動記錄下來，所以這裡只需要英文、日文與馬來文。
+   - 新增翻譯：在 HTML 元素加上 data-i18n="key"，再於下方 EN、JA、MS 補上同名 key。
+     JA、MS 沒寫的 key 會改用英文。
    ========================================================== */
 window.I18N_EN = {
 	'meta.title': 'NTUT CIS Lab',
@@ -16,6 +16,7 @@ window.I18N_EN = {
 	'nav.contact': 'Contact',
 
 	'tool.lang': 'Language',
+	'lang.pick': 'Choose a language',
 	'tool.theme': 'Toggle light / dark mode',
 
 	'ticker.label': 'Latest',
@@ -177,6 +178,7 @@ window.I18N_JA = {
 	'nav.contact': 'アクセス',
 
 	'tool.lang': '言語',
+	'lang.pick': '言語を選択',
 	'tool.theme': 'ライト／ダークモード切替',
 
 	'ticker.label': '速報',
@@ -325,6 +327,164 @@ window.I18N_JA = {
 
 	'footer.sub': '<small><a href="https://csie.ntut.edu.tw/" target="_blank" rel="noopener">国立台北科技大学 資訊工程系</a></small>暗号・情報セキュリティ研究室',
 	'footer.top': 'ページの先頭へ'
+};
+
+/* 馬來文（Bahasa Melayu）；沒寫的 key 會改用英文，學校名稱用官方英文名 */
+window.I18N_MS = {
+	'nav.news': 'Berita',
+	'nav.about': 'Tentang',
+	'nav.life': 'Aktiviti',
+	'nav.members': 'Ahli',
+	'nav.project': 'Kajian',
+	'nav.contact': 'Hubungi',
+
+	'tool.lang': 'Bahasa',
+	'lang.pick': 'Pilih bahasa',
+	'tool.theme': 'Tukar mod cerah / gelap',
+
+	'ticker.label': 'Terkini',
+	'hero.sub': 'Makmal Kriptografi dan Keselamatan Maklumat',
+	'hero.news': 'Berita terkini',
+	'hero.pubs': 'Penerbitan',
+	'hero.cue': 'Tatal ke kandungan',
+
+	'news.title': 'Berita',
+	'news.all': 'Lihat semua pengumuman',
+	'news.search': 'Cari tajuk atau kandungan…',
+	'news.year': 'Tahun',
+	'meta.newsTitle': 'Semua pengumuman | NTUT CIS Lab',
+	'page.newsTitle': 'Semua pengumuman',
+	'page.newsDesc': 'Semua pengumuman makmal. Klik tajuk untuk membaca kandungan penuh.',
+	'page.home': 'Laman utama',
+	'page.crumbs': 'Lokasi anda',
+	'page.backHome': 'Kembali ke laman utama',
+	'ui.prevNews': 'Sebelumnya',
+	'ui.nextNews': 'Seterusnya',
+	'meta.achieveTitle': 'Penerbitan & Anugerah | NTUT CIS Lab',
+	'page.achieveTitle': 'Penerbitan & Anugerah',
+	'page.achieveDesc': 'Penerbitan terpilih makmal kami sejak beberapa tahun ini, serta anugerah yang diraih oleh pelajar dan pensyarah.',
+	'page.jump': 'Di halaman ini',
+	'meta.flagTitle': '🚩 Anda telah menemuinya! | NTUT CIS Lab',
+	'flag.crumb': '🚩 Anda telah menemuinya!',
+	'flag.title': 'Teka-teki selesai!',
+	'flag.desc': 'Daripada konsol ke sifer Caesar hingga Base64, anda berjaya menyelesaikan setiap langkah dan sampai ke sini. Hebat 👏',
+	'flag.label': 'Bendera anda',
+	'flag.pathTitle': 'Laluan yang anda tempuh',
+	'flag.s1t': 'Konsol pembangun',
+	'flag.s1': 'Anda menekan F12 dan kami ternampak',
+	'flag.s2t': 'Sifer Caesar',
+	'flag.s2': 'Anjakkan setiap huruf 3 ke belakang',
+	'flag.s3': 'Nyahkodkannya untuk mendapatkan alamat halaman ini',
+	'flag.invite': 'Berminat dengan kriptografi, keselamatan maklumat atau teknologi peningkatan privasi? Hantarkan e-mel kepada kami dan sertakan bendera ini 😉',
+	'flag.note': '🤫 Tolong rahsiakan jawapannya supaya pencabar seterusnya dapat turut berseronok.',
+
+	'about.title': 'Tentang kami',
+	'about.p1': 'Makmal Kriptografi dan Keselamatan Maklumat (Cryptography and Information Security Lab, CIS Lab) diketuai oleh Dr. Yu-Chi Chen. Makmal ini ditubuhkan pada Julai 2016 di Department of Computer Science and Engineering, Yuan Ze University, dan berpindah ke Department of Computer Science and Information Engineering, National Taipei University of Technology pada Julai 2023. <span class="prof-note"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i>Ayat paling serius di halaman ini, ditaip sendiri oleh profesor.</span>',
+	'about.p2': 'Hakikatnya, makmal ini penuh dengan <span class="tag-love">kasih sayang</span> dan <span class="tag-joy">kegembiraan</span>~',
+	'about.p3': 'Namun dalam penyelidikan, kami sangat serius dan teliti~ <span class="tag-sense">serta ada intuisi dan kepekaan</span>',
+	'about.p4': 'Tempat ini seronok untuk <span class="tag-sense">belajar dengan serius</span>, lengkap dengan kabinet snek dan peti sejuk untuk mengisi hati dan perut yang kosong <span class="xd xd--happy">&gt;w&lt;</span>',
+	'about.p5': 'Penyelidikan kami ada hala tuju utama, tetapi anda boleh mencadangkan apa-apa topik berkaitan yang anda minati! <span class="tag-sense">asalkan munasabah</span>',
+	'about.note': '※ Makmal ini berhak memberikan tafsiran muktamad bagi kenyataan di atas <span class="xd">XD</span>',
+	'fact.founded': 'Ditubuhkan',
+	'fact.moved': 'Berpindah ke',
+	'fact.focusT': 'Fokus Penyelidikan / Kepakaran Profesor',
+	'fact.focus1': 'Kriptografi',
+	'fact.focus2': 'Keselamatan Maklumat',
+	'fact.focus3': 'Teknologi Peningkatan Privasi',
+	'fact.desc1': 'Mengunci mesej dengan matematik supaya hanya pemegang kunci dapat membukanya.',
+	'fact.desc2': 'Mengesan kelemahan dan menghalang serangan agar sistem dan data kekal selamat.',
+	'fact.desc3': 'Data masih boleh dikira tanpa mendedahkan maklumat peribadi.',
+
+	'corner.title': 'Sudut Makmal',
+	'corner.c1': 'Mesin kopi automatik sepenuhnya',
+	'corner.c2': 'Banyak pilihan biji kopi',
+	'corner.c3': 'Snek yang tidak terkira banyaknya',
+	'corner.more': 'Banyak lagi kemudahan dan peralatan menanti anda!',
+
+	'life.title': 'Kehidupan Makmal',
+	'life.filter': 'Kategori album',
+	'life.desc': 'Lawatan, makan malam, persidangan dan banyak lagi. Halakan tetikus pada foto untuk membaca kapsyen, atau klik untuk membuka halaman ensiklopedianya.',
+	'life.carousel': 'Karusel foto aktiviti makmal',
+	'life.track': 'Foto; gunakan kekunci anak panah kiri dan kanan untuk melihat',
+	'life.empty': 'Album akan menyusul. Nantikan!',
+	'life.viewer': 'Foto',
+	'life.like': 'Suka',
+	'life.share': 'Kongsi album ini',
+	'ui.prevPhoto': 'Foto sebelumnya',
+	'ui.nextPhoto': 'Foto seterusnya',
+
+	'members.title': 'Ahli Makmal',
+	'members.tabs': 'Kumpulan ahli',
+	'members.tabCurrent': 'Semasa',
+	'members.tabAlumni': 'Alumni',
+	'members.boss': 'Ketua',
+	'boss.quote': 'Kursus saya memang berat, jenis yang <b class="q-hard">memenatkan badan dan jiwa</b>, tetapi saya <b class="q-safe">jarang menggagalkan pelajar</b> <span class="kao">૮₍ ˃̵ᴗ˂̵₎ა</span>',
+	'boss.dept': 'Profesor, Dept. of Computer Science and Information Engineering, Taipei Tech',
+	'boss.office': 'Hong-Yu Technology Building, Bilik 1529',
+	'boss.deptL': 'Jawatan',
+	'boss.officeL': 'Pejabat',
+	'boss.more': 'Ingin mengenali Yu-Chi Chen?',
+	'boss.moreSub': 'Laman peribadi · penyelidikan, pengajaran, CV',
+	'card.open': 'Buka kad Ketua',
+	'card.stage': 'Kad Ketua',
+	'card.hint': 'Gerakkan pada kad untuk kilauan · Ketik untuk terbalikkan · Ketik di luar untuk simpan',
+	'card.flip': 'Terbalikkan kad (ketik atau seret ke sisi)',
+	'alumni.intro': 'Ahli yang telah bergraduasi, ditandai sarjana atau PhD. Klik nama untuk melihat perkembangan terkini mereka.',
+	'alumni.degree': 'Ijazah',
+	'deg.ms': 'Sarjana',
+	'deg.phd': 'PhD',
+	'members.hint': 'Ketik bola ahli untuk melihat laman web peribadi, e-mel dan banyak lagi!',
+	'range.label': 'Tempoh',
+	'range.all': 'Semua',
+	'range.y3': '3 tahun lepas',
+	'range.y5': '5 tahun lepas',
+	'alumni.search': 'Cari nama…',
+	'alumni.range': 'Tahun graduasi',
+	'alumni.from': 'Dari tahun',
+	'alumni.to': 'Hingga tahun',
+	'alumni.reset': 'Kosongkan penapis',
+	'ui.close': 'Tutup',
+	'ui.prev': 'Sebelumnya',
+	'ui.next': 'Seterusnya',
+
+	'project.title': 'Projek Penyelidikan',
+	'project.p1': 'Pembelajaran mesin yang memelihara privasi dan teknologi peningkatan privasi',
+	'project.p2': 'Pengiraan teragih yang selamat dan aplikasi data awan berkaitan',
+	'project.p3': 'Protokol bukti pengetahuan sifar untuk pengesahan ringkas dalam pembelajaran mesin',
+	'project.p4': 'Privasi dan capaian selamat bagi Data Distribution Service dalam sistem robotik',
+	'project.p5': 'Program Pembangunan Bakat Keselamatan Maklumat, Kementerian Pendidikan Taiwan <small>Bukan projek penyelidikan atau industri</small>',
+	'achieve.title': 'Hasil Penyelidikan',
+	'achieve.pubsDesc': 'kertas terpilih',
+	'achieve.pubsTags': '<span>Jurnal</span><span>Persidangan</span>',
+	'achieve.honorsDesc': 'anugerah terpilih',
+	'achieve.honorsTags': '<span>Pelajar</span><span>Pensyarah</span>',
+
+	'pubs.title': 'Penerbitan',
+	'pubs.filter': 'Jenis penerbitan',
+	'pubs.journal': 'Jurnal',
+	'pubs.conf': 'Persidangan',
+	'pubs.desc': 'Ini hanyalah beberapa penerbitan terpilih, bukan senarai lengkap. Untuk senarai penuh, lihat',
+
+	'honors.title': 'Anugerah',
+	'honors.filter': 'Kategori anugerah',
+	'honors.students': 'Pelajar',
+	'honors.faculty': 'Pensyarah',
+	'honors.desc': 'Ini hanyalah beberapa anugerah terpilih, bukan senarai lengkap.',
+
+	'filter.all': 'Semua',
+	'ui.copy': 'Salin',
+
+	'contact.title': 'Hubungi kami',
+	'contact.addrTitle': 'Alamat pejabat',
+	'contact.addr1': 'Bilik 1322, Hong-Yu Technology Building, National Taipei University of Technology',
+	'contact.navigate': 'Buka di Google Maps',
+	'contact.phoneTitle': 'Telefon',
+	'contact.mailTitle': 'E-mel',
+	'contact.mrtTitle': 'Cara ke sini',
+	'contact.mrt': 'Berdekatan stesen MRT Zhongxiao Xinsheng (laluan Bannan dan Zhonghe-Xinlu)',
+
+	'footer.sub': '<small><a href="https://csie.ntut.edu.tw/" target="_blank" rel="noopener">Dept. of CSIE, National Taipei University of Technology</a></small>Makmal Kriptografi dan Keselamatan Maklumat',
+	'footer.top': 'Kembali ke atas'
 };
 
 /* 程式產生的文字（三種語言都要寫） */
@@ -512,5 +672,67 @@ window.I18N_UI = {
 		linkCopied: 'アルバムのリンクをコピーしました',
 		playSlides: 'スライドショーを再生',
 		pauseSlides: 'スライドショーを一時停止'
+	},
+	ms: {
+		pinned: 'Disemat',
+		noNews: 'Belum ada berita.',
+		loadFail: 'Kandungan tidak dapat dimuatkan. Untuk pratonton setempat, gunakan pelayan web (contohnya jalankan python -m http.server dalam folder projek).',
+		alumniYear: function (y) { return 'Graduan ' + y; },
+		dateFmt: function (d) {
+			var m = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogos', 'Sep', 'Okt', 'Nov', 'Dis'];
+			var p = d.split('-');
+			return p.length === 3 ? (+p[2]) + ' ' + m[+p[1] - 1] + ' ' + p[0] : d;
+		},
+		more: function (n) { return 'Tunjukkan semua (' + n + ' lagi)'; },
+		less: 'Tunjukkan kurang',
+		copied: 'E-mel disalin',
+		copiedText: 'Disalin 🚩',
+		copyFail: 'Tidak dapat menyalin secara automatik; sila pilih secara manual',
+		people: function (n) { return n + ' orang'; },
+		journal: 'Jurnal',
+		conf: 'Persidangan',
+		eraRange: function (r, n) { return 'Graduan ' + r + ' · ' + n + ' orang'; },
+		alumTotal: function (n, a, b) { return n + ' alumni (graduan ' + a + '–' + b + '). Memaparkan graduan terkini.'; },
+		matched: function (n) { return n + ' orang sepadan dengan penapis anda.'; },
+		moreYears: function (n) { return 'Tunjukkan tahun terdahulu (' + n + ' lagi)'; },
+		noMatch: 'Tiada yang sepadan. Cuba kata kunci atau julat tahun lain.',
+		degMs: 'Sarjana',
+		degPhd: 'PhD',
+		gradMs: 'Graduan sarjana',
+		gradPhd: 'Graduan PhD',
+		stillHere: 'Kini pelajar PhD di makmal ini',
+		thesis: 'Tesis',
+		now: 'Kini',
+		note: 'Catatan',
+		noWorks: 'Belum ada butiran lanjut.',
+		notPublic: 'Belum didedahkan',
+		school: 'Graduan dari',
+		website: 'Pautan',
+		copyShort: 'Salin',
+		currentMember: 'Ahli semasa',
+		coBadge: 'Seliaan bersama',
+		coTitle: 'Pelajar PhD seliaan bersama',
+		coMain: 'Penyelia utama: ',
+		coTail: 'Diselia bersama makmal ini',
+		coWeb: 'Laman web penyelia',
+		coTitleAlum: 'Seliaan bersama',
+		coWith: 'Penyelia bersama: ',
+		bossTip: function (n) { return 'Senior PhD tahun ke-' + n; },
+		pubCount: function (n) { return n + ' kertas'; },
+		honorCount: function (n) { return n + ' anugerah'; },
+		rangeEmpty: 'Tiada data dalam tempoh ini. Cuba ubah tahun.',
+		newsAllCount: function (n) { return ' (' + n + ')'; },
+		newsCount: function (n) { return n + ' pengumuman'; },
+		relatedLink: 'Pautan berkaitan',
+		pinnedHeading: 'Disemat',
+		allYears: 'Semua tahun',
+		noNewsMatch: 'Tiada pengumuman yang sepadan. Cuba kata kunci atau tahun lain.',
+		moreNews: function (n) { return 'Tunjukkan lagi (' + n + ' lagi)'; },
+		lifeAll: 'Semua',
+		albumPhotos: 'Foto dalam album ini',
+		albumTotal: function (n) { return n + ' foto dalam album ini'; },
+		linkCopied: 'Pautan album disalin',
+		playSlides: 'Mainkan tayangan slaid',
+		pauseSlides: 'Jeda tayangan slaid'
 	}
 };

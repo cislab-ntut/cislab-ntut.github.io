@@ -394,7 +394,24 @@ nav .container {
 	.lang-menu:hover .lang-list { opacity: 1; visibility: visible; transform: none; transition: opacity .18s ease, transform .18s ease, visibility 0s; }
 	.lang-menu:hover .lang-caret { transform: rotate(180deg); }
 }
-.lang-title { margin: 2px 6px 8px; padding-bottom: 8px; border-bottom: 2px dotted var(--line); color: var(--text-soft); font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+/* 選單標題：紅色標題列貼齊外框，左邊地球、右邊黃色小標 */
+.lang-title {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	margin: -12px -12px 10px;
+	padding: 9px 14px;
+	border-bottom: 3px solid var(--nav-ink);
+	border-radius: 12px 12px 0 0;
+	background: linear-gradient(100deg, #cf2b45, #e0483f);
+	color: #fff;
+	font-size: 15px;
+	font-weight: 900;
+	letter-spacing: .03em;
+}
+.lang-title i { color: #ffcb05; font-size: 16px; }
+.lang-title small { margin-left: auto; padding: 1px 8px; border-radius: 4px; transform: skewX(-8deg); background: #ffcb05; color: #14192b; font-size: 11px; font-weight: 800; letter-spacing: .06em; }
+:root[data-lang="en"] .lang-title small { display: none; }
 .lang-list button {
 	display: flex;
 	align-items: center;
@@ -434,6 +451,7 @@ nav .container {
 .lang-list button span { flex: 1; min-width: 0; }
 .lang-list li:nth-child(3) { --g: #2c8753; }
 .lang-list li:nth-child(4) { --g: #cf2b45; }
+.lang-list li:nth-child(5) { --g: #b35c00; }
 /* 「▶」游標指著滑過的選項；目前的語言右邊是精靈球 */
 .lang-list button::before {
 	content: "";
@@ -552,7 +570,9 @@ html[lang="ja"] body {
 /* ---------- Header ---------- */
 header {
 	position: relative;
-	min-height: 76vh;
+	/* 填滿到螢幕下緣：--hero-top 是導覽列＋跑馬燈的高度、--hero-foot 是手機底部選單的高度（js/hero-net.js 量好） */
+	min-height: calc(100vh - var(--hero-top, 82px) - var(--hero-foot, 0px));
+	min-height: calc(100svh - var(--hero-top, 82px) - var(--hero-foot, 0px));
 	display: flex;
 	align-items: center;
 	overflow: hidden;
@@ -663,7 +683,7 @@ header .container {
 	text-shadow: none;
 	animation: h1-shine 6s ease-in-out infinite;
 }
-:root[data-lang="en"] .hero-name { font-size: clamp(32px, 4.6vw, 56px); font-weight: 400; text-wrap: balance; }
+:root:is([data-lang="en"], [data-lang="ms"]) .hero-name { font-size: clamp(32px, 4.6vw, 56px); font-weight: 400; text-wrap: balance; }
 :root[data-lang="ja"] .hero-name { font-size: clamp(32px, 5vw, 62px); }
 @keyframes hero-in {
 	from { opacity: 0; transform: translateY(14px); }
@@ -798,7 +818,7 @@ h1 {
 	stroke-linejoin: round;
 	text-shadow: .05em .08em 0 #18285c;
 }
-.band h1[data-t]:lang(en) { font-weight: 400; }
+.band h1[data-t]:lang(en), .band h1[data-t]:lang(ms) { font-weight: 400; }
 .band h1[data-t]::after {
 	content: attr(data-t);
 	position: absolute;
@@ -3440,7 +3460,6 @@ footer .container {
 	.fact-school { font-size: 16px; }
 	.ticker-label span { display: none; }
 
-	header { min-height: 70vh; min-height: 70svh; }
 	header .container { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 40px 0 72px; }
 	.hero-logo { order: -1; justify-self: start; width: min(46vw, 190px); }
 	.page-head::after { width: 260px; right: -70px; }
@@ -3453,7 +3472,7 @@ footer .container {
 	/* 三句話：字跟著螢幕寬度縮放，中文前兩句剛好各一行；英文、日文較長，固定 15px 讓它換行 */
 	.about-text p:not(.lead) { padding-left: 13px; font-size: 15px; line-height: 2.15; }
 	.about-text p:not(.lead)::before { left: 0; top: .78em; border-width: 5px; border-left-width: 8px; border-right-width: 0; }
-	:root:not([data-lang="en"]):not([data-lang="ja"]) .about-text p:not(.lead) { font-size: clamp(12px, 3.5vw, 17px); letter-spacing: -.02em; }
+	:root:not([data-lang="en"]):not([data-lang="ja"]):not([data-lang="ms"]) .about-text p:not(.lead) { font-size: clamp(12px, 3.5vw, 17px); letter-spacing: -.02em; }
 	.about-text p:not(.lead) :is(.tag-love, .tag-joy, .tag-sense) { margin: 0 1px; padding: 0 5px; }
 	.fine-print { padding: 9px 12px; font-size: 14px; }
 	.about-focus { grid-template-columns: 1fr; gap: 12px; }

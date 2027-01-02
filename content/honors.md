@@ -9,13 +9,13 @@
 待確認：三筆「賴溪松論文獎」的年份目前是依校友畢業年份推估，請再核對。
 -->
 
-## 學生榮譽 | Students | 学生
+## 學生榮譽 | Students | 学生 | Pelajar
 - 2025 | IEEE DSC 2025 Best Poster Award | 張震凡、洪聖傑
 - 2023 | 賴溪松論文獎 碩士組優等 | 楊喆凱
 - 2022 | 賴溪松論文獎 碩士組佳作 | 黃冠鈞
 - 2020 | 賴溪松論文獎 碩士組佳作 | 王君瑞
 
-## 教師榮譽 | Faculty | 教員
+## 教師榮譽 | Faculty | 教員 | Pensyarah
 - 2026 | Excellence in Service Award, College of EECS, Taipei Tech
 - 2025 | Excellence in Teaching Award, College of EECS, Taipei Tech
 - 2025 | Best Poster Award, IEEE Conference on Dependable and Secure Computing (DSC 2025)

@@ -25,7 +25,7 @@
 			if (!line) return;
 			if ((m = line.match(/^##\s+(.+)$/)) && !/^###/.test(line)) {
 				var p = m[1].split(/\s+\|\s+/);
-				cat = { id: String(cats.length), zh: p[0].trim(), en: (p[1] || p[0]).trim(), ja: (p[2] || '').trim() };
+				cat = { id: String(cats.length), zh: p[0].trim(), en: (p[1] || p[0]).trim(), ja: (p[2] || '').trim(), ms: (p[3] || '').trim() };
 				cats.push(cat); album = null; target = null;
 			} else if ((m = line.match(/^###\s+(.+)$/))) {
 				if (!cat) { cat = { id: '0', zh: '', en: '' }; cats.push(cat); }
@@ -67,7 +67,7 @@
 		box.hidden = false;
 		box.innerHTML = '<button type="button" data-filter="all" aria-pressed="' + (filter === 'all') + '">' + esc(ui('lifeAll')) + '</button>' +
 			cats.map(function (c) {
-				return '<button type="button" data-filter="' + c.id + '" aria-pressed="' + (filter === c.id) + '">' + esc(CIS.pick(c.zh, c.en, c.ja)) + '</button>';
+				return '<button type="button" data-filter="' + c.id + '" aria-pressed="' + (filter === c.id) + '">' + esc(CIS.pick(c.zh, c.en, c.ja, c.ms)) + '</button>';
 			}).join('');
 	}
 
@@ -187,7 +187,7 @@
 		// 編號 → 活動名稱 → 這張照片的說明 → 分類標籤 → 這本相簿的縮圖
 		$('photoBody').innerHTML = '<span class="ig-no">No.' + ('00' + (i + 1)).slice(-3) + '</span><p class="ig-title">' + esc(bi(a.title)) + '</p>' +
 			(p.caption ? '<p class="ig-caption">' + esc(bi(p.caption)) + '</p>' : '') +
-			'<p class="ig-tags">' + (a.cat.zh ? '<span>' + esc(CIS.pick(a.cat.zh, a.cat.en, a.cat.ja)) + '</span>' : '') + '<span>CIS Lab</span></p>' +
+			'<p class="ig-tags">' + (a.cat.zh ? '<span>' + esc(CIS.pick(a.cat.zh, a.cat.en, a.cat.ja, a.cat.ms)) + '</span>' : '') + '<span>CIS Lab</span></p>' +
 			(mine.length > 1 ? '<section class="ig-thumbs"><h4>' + esc(ui('albumPhotos')) + '</h4><div>' + mine.map(function (j) {
 				return '<button type="button" data-photo="' + j + '"' + (j === i ? ' aria-current="true"' : '') + ' aria-label="' + esc(bi(slides[j].p.caption) || (mine.indexOf(j) + 1) + ' / ' + mine.length) + '">' +
 					'<img src="' + esc(slides[j].p.src) + '" alt="" loading="lazy"></button>';

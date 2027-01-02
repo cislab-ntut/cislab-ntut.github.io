@@ -9,17 +9,20 @@
 	var root = document.documentElement;
 	var EN = window.I18N_EN || {};
 	var JA = Object.assign({}, EN, window.I18N_JA || {});   // 日文沒翻到的 key 用英文
+	var MS = Object.assign({}, EN, window.I18N_MS || {});   // 馬來文也是
 	var UI = window.I18N_UI;
-	var LANGS = { zh: 'zh-Hant-TW', en: 'en', ja: 'ja' };
+	var LANGS = { zh: 'zh-Hant-TW', en: 'en', ja: 'ja', ms: 'ms' };
 	var ZH = {}, ZH_ARIA = {}, ZH_PH = {};
 	var IS_HOME = !!document.getElementById('Members');
 
 	var $ = function (id) { return document.getElementById(id); };
 	function lang() { var l = root.getAttribute('data-lang'); return LANGS[l] ? l : 'zh'; }
-	// 依語系選文字：日文沒有就用英文，英文沒有就用中文
-	function pick(zh, en, ja) {
+	function latin() { var l = lang(); return l === 'en' || l === 'ms'; }   // 人名以英文名為主的語言
+	// 依語系選文字：日文、馬來文沒有就用英文，英文沒有就用中文
+	function pick(zh, en, ja, ms) {
 		var l = lang();
 		if (l === 'ja') return ja || en || zh;
+		if (l === 'ms') return ms || en || zh;
 		if (l === 'en') return en || zh;
 		return zh;
 	}
@@ -32,7 +35,7 @@
 	document.querySelectorAll('[data-i18n-ph]').forEach(function (el) { ZH_PH[el.getAttribute('data-i18n-ph')] = el.getAttribute('placeholder'); });
 
 	function applyLang() {
-		var l = lang(), dict = l === 'en' ? EN : l === 'ja' ? JA : null;
+		var l = lang(), dict = l === 'en' ? EN : l === 'ja' ? JA : l === 'ms' ? MS : null;
 		root.lang = LANGS[l];
 		document.querySelectorAll('[data-i18n]').forEach(function (el) {
 			var k = el.getAttribute('data-i18n'), v = dict ? dict[k] : ZH[k];
@@ -53,7 +56,7 @@
 	}
 
 	// 語言下拉選單：按鈕顯示目前的語言，點一下（或滑鼠移上去）往下展開
-	var LANG_CODES = { zh: 'TW', en: 'EN', ja: 'JA' };
+	var LANG_CODES = { zh: 'TW', en: 'EN', ja: 'JA', ms: 'MS' };
 	function setLangOpen(open, focusItem) {
 		var menu = $('langMenu'), btn = $('langBtn');
 		if (!menu) return;
@@ -65,7 +68,7 @@
 		}
 	}
 
-	// 語言切換：TW / EN / JP
+	// 語言切換：TW / EN / JP / MS
 	var langHooks = [];
 	function onLang(fn) { langHooks.push(fn); }
 	document.addEventListener('click', function (e) {
@@ -189,8 +192,8 @@
 		box.innerHTML = clean(window.marked ? marked.parseInline(src) : esc(src));
 		return fixLinks(box).innerHTML;
 	}
-	// 「中文 // English // 日本語」多語欄位（日文、英文都可省略）
-	function bi(v) { var p = String(v || '').split(/\s+\/\/\s+/); return pick(p[0], p[1], p[2]); }
+	// 「中文 // English // 日本語 // Melayu」多語欄位（後面的都可省略）
+	function bi(v) { var p = String(v || '').split(/\s+\/\/\s+/); return pick(p[0], p[1], p[2], p[3]); }
 
 	var cache = {};
 	function getText(url) {
@@ -243,11 +246,11 @@
 	   --- English ---
 	   English body
 	   ========================================================== */
-	// 內文的語言分隔線：--- English --- / --- 日本語 ---
-	var LANG_SPLIT = /^\s*-{3,}\s*(english|en|日本語|japanese|ja|jp)\s*-{3,}\s*$/im;
+	// 內文的語言分隔線：--- English --- / --- 日本語 --- / --- Melayu ---
+	var LANG_SPLIT = /^\s*-{3,}\s*(english|en|日本語|japanese|ja|jp|bahasa melayu|melayu|malay|ms)\s*-{3,}\s*$/im;
 	function splitBody(body) {
-		var parts = body.split(LANG_SPLIT), out = { zh: (parts[0] || '').trim(), en: '', ja: '' };
-		for (var i = 1; i + 1 < parts.length; i += 2) out[/^(english|en)$/i.test(parts[i]) ? 'en' : 'ja'] = parts[i + 1].trim();
+		var parts = body.split(LANG_SPLIT), out = { zh: (parts[0] || '').trim(), en: '', ja: '', ms: '' };
+		for (var i = 1; i + 1 < parts.length; i += 2) out[/^(english|en)$/i.test(parts[i]) ? 'en' : /^(bahasa melayu|melayu|malay|ms)$/i.test(parts[i]) ? 'ms' : 'ja'] = parts[i + 1].trim();
 		return out;
 	}
 
@@ -271,14 +274,15 @@
 			var flag = function (v) { return /^(true|yes|是|1)$/i.test(String(v || '')); };
 			posts.push({
 				id: meta.id || '',
-				title: tp[0], titleEn: tp[1] || '', titleJa: tp[2] || '',
+				title: tp[0], titleEn: tp[1] || '', titleJa: tp[2] || '', titleMs: tp[3] || '',
 				date: date,
 				pin: flag(meta.pin || meta['置頂']),
 				draft: flag(meta.draft || meta['草稿']),
 				link: meta.link || meta['連結'] || '',
 				body: body.zh,
 				bodyEn: body.en,
-				bodyJa: body.ja
+				bodyJa: body.ja,
+				bodyMs: body.ms
 			});
 		});
 		// 預設代號：日期 + 同日序號
@@ -300,8 +304,8 @@
 		if (!newsPromise) newsPromise = getText('content/news.md').then(function (t) { newsAll = parseNews(t); return newsAll; });
 		return newsPromise;
 	}
-	function newsTitle(p) { return pick(p.title, p.titleEn, p.titleJa); }
-	function newsBody(p) { return pick(p.body, p.bodyEn, p.bodyJa); }
+	function newsTitle(p) { return pick(p.title, p.titleEn, p.titleJa, p.titleMs); }
+	function newsBody(p) { return pick(p.body, p.bodyEn, p.bodyJa, p.bodyMs); }
 	function fmtDate(d) { return d ? ui('dateFmt')(String(d)) : ''; }
 
 	// 列表中的一則消息（首頁與全部公告共用）
@@ -492,7 +496,7 @@
 	window.addEventListener('load', openNewsFromHash);
 
 	window.CIS = {
-		$: $, lang: lang, pick: pick, ui: ui, store: store, onLang: onLang, isHome: IS_HOME,
+		$: $, lang: lang, latin: latin, pick: pick, ui: ui, store: store, onLang: onLang, isHome: IS_HOME,
 		esc: esc, md: md, mdInline: mdInline, bi: bi, getText: getText, failMsg: failMsg,
 		fmtDate: fmtDate, toast: toast,
 		loadNews: loadNews, newsItemHTML: newsItemHTML, newsTitle: newsTitle, newsBody: newsBody,

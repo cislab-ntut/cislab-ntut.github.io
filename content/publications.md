@@ -13,7 +13,7 @@
 新的論文加在該類別最上面即可，網頁會自動依年份排序。
 -->
 
-## 期刊論文 | Journal | 論文誌
+## 期刊論文 | Journal | 論文誌 | Jurnal
 
 ### Privacy-Preserving Outsourced Deep Neural Network Training: New Dual-Cloud Framework and Efficient Construction
 authors: Chen-Fan Chang, Kuan-Chun Huang, Bo-Jia Chen, and Yu-Chi Chen*
@@ -53,7 +53,7 @@ venue: IEEE Transactions on Signal and Information Processing over Networks, vol
 year: 2022
 tag: TSIPN
 
-## 研討會論文 | Conference | 国際会議
+## 研討會論文 | Conference | 国際会議 | Persidangan
 
 ### Privacy-Preserving Verification of Secure Aggregation for Hierarchical Peer-to-Peer Federated Learning
 authors: You-Siang Liao, Chen-Fan Chang, Te-Chuan Chiu, and Yu-Chi Chen

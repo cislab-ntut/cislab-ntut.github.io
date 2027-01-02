@@ -10,6 +10,18 @@
 	var ctx = canvas.getContext('2d'), hero = canvas.parentNode;
 	var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+	// 首頁 Banner 填滿到螢幕下緣：量出上方導覽列與手機底部選單的高度，交給 index.css 計算
+	var nav = document.querySelector('nav'), menu = nav && nav.querySelector('.container');   // 手機版時 .container 固定在螢幕下緣
+	function fit() {
+		hero.style.setProperty('--hero-top', nav.offsetHeight + 'px');
+		hero.style.setProperty('--hero-foot', (menu && getComputedStyle(menu).position === 'fixed' ? menu.offsetHeight : 0) + 'px');
+	}
+	if (nav) {
+		fit();
+		window.addEventListener('resize', fit);
+		if (window.ResizeObserver) { var fitRo = new ResizeObserver(fit); fitRo.observe(nav); if (menu) fitRo.observe(menu); }
+	}
+
 	// Logo 外圈節點（座標同 #cis-mark 的 viewBox：70 38 302 288）
 	var ANCHORS = [[271, 50.5], [129.5, 70], [351, 115.5], [83.5, 184], [146, 281], [248, 313], [347, 277]];
 	var CELL = 150, DRIFT = 16, NEAR = 200;

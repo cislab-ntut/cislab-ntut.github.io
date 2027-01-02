@@ -108,7 +108,7 @@
 		es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); groupSeen.unobserve(e.target); } });
 	}, { threshold: 1 }) : null;
 	function drawMembers(groups) {
-		var box = $('membersList'), en = lang() === 'en';   // 只有英文模式用英文名當主名，日文模式顯示漢字
+		var box = $('membersList'), en = CIS.latin();   // 只有英文模式用英文名當主名，日文模式顯示漢字
 		memberShown = [];
 		// 分頁上的人數：members.md 裡所有人（老師不在名單裡，所以不算）
 		$('membersCount').textContent = groups.reduce(function (n, g) { return n + g.people.length; }, 0) || '';
@@ -207,7 +207,7 @@
 	}
 
 	function drawAlumni() {
-		var box = $('alumniList'), en = lang() === 'en';
+		var box = $('alumniList'), en = CIS.latin();
 		var total = alumData.reduce(function (s, e) { return s + e.count; }, 0);
 		$('alumniCount').textContent = total || '';
 		if (!alumData.length) { box.innerHTML = ''; return; }
@@ -359,7 +359,7 @@
 		var list = personList(k), p = list[i];
 		if (!p) return;
 		dlgList = k; dlgIdx = i;
-		var en = lang() === 'en', isAlum = p.kind === 'alumni';
+		var en = CIS.latin(), isAlum = p.kind === 'alumni';
 		var pe = enName(p), main = en && pe ? pe : p.zh, sub = en ? (pe ? p.zh : '') : pe;
 
 		var tags = '';
