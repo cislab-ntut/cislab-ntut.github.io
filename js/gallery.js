@@ -77,7 +77,6 @@
 		var list = shownAlbums(), track = $('lifeTrack');
 		slides = [];
 		if (!list.length) {
-			$('lifeChips').innerHTML = '';
 			$('lifeCarousel').hidden = true;
 			$('lifeEmpty').hidden = false;
 			stop();
@@ -85,14 +84,6 @@
 		}
 		$('lifeCarousel').hidden = false;
 		$('lifeEmpty').hidden = true;
-
-		$('lifeChips').innerHTML = list.map(function (a, ai) {
-			var cover = a.photos[0];
-			return '<li><button type="button" class="album-chip" data-album="' + ai + '">' +
-				'<img src="' + esc(cover.src) + '" alt="" loading="lazy">' +
-				'<span class="album-text"><b>' + esc(bi(a.title)) + '</b>' +
-				'<small>' + esc(a.date) + ' · ' + ui('photoCount')(a.photos.length) + '</small></span></button></li>';
-		}).join('');
 
 		var html = '';
 		list.forEach(function (a, ai) {
@@ -107,6 +98,7 @@
 			});
 		});
 		track.innerHTML = html;
+		$('lifeCarousel').classList.toggle('is-single', slides.length < 2);   // 只有一張：置中，不顯示左右按鈕與播放列
 		track.scrollLeft = 0;
 		track.querySelectorAll('img').forEach(function (img) {
 			var fit = function () {
@@ -133,19 +125,7 @@
 		markCurrent();
 	}
 	function markCurrent() {
-		var s = slides[current];
 		$('lifePos').textContent = slides.length ? (current + 1) + ' / ' + slides.length : '';
-		$('lifeChips').querySelectorAll('.album-chip').forEach(function (b) {
-			var on = s && +b.getAttribute('data-album') === s.album;
-			b.setAttribute('aria-current', on ? 'true' : 'false');
-			if (on && b.dataset.seen !== String(current)) {
-				b.dataset.seen = String(current);
-				var row = b.closest('ul'), li = b.parentNode;
-				var x = li.offsetLeft - (row.clientWidth - li.offsetWidth) / 2;
-				if (Math.abs(row.scrollLeft - x) > 4 && (x > row.scrollLeft + row.clientWidth - li.offsetWidth || li.offsetLeft < row.scrollLeft))
-					row.scrollTo({ left: x, behavior: reduced() ? 'auto' : 'smooth' });
-			}
-		});
 		Array.prototype.forEach.call($('lifeTrack').children, function (el, i) { el.classList.toggle('is-current', i === current); });
 	}
 	// 使用者自己滑動時，找最靠近中間的那張
@@ -179,8 +159,8 @@
 	function play() { tick(); }
 	function stop() { if (timer) { clearInterval(timer); timer = null; } }
 
-	/* ---------------- 點照片：仿 Instagram 貼文 ---------------- */
-	// 頭像＋活動名稱＋地點 → 照片（同一本相簿的圓點）→ 說明 → 日期
+	/* ---------------- 點照片：打開圖鑑頁 ---------------- */
+	// 鏡頭（Logo）＋地點 → 照片（同一本相簿的圓點）→ 編號、活動名稱、說明 → 日期
 	var dlg = $('photoDialog'), dlgIdx = -1;
 	function mapUrl(place) {
 		return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(String(place).split(/\s+\/\/\s+/)[0]);
@@ -198,16 +178,16 @@
 		$('photoMedia').style.setProperty('--r', ratio);
 
 		$('photoHead').innerHTML = '<span class="ig-avatar" aria-hidden="true"><svg><use href="#cis-mark-bold"></use></svg></span>' +
-			'<div class="ig-who"><b id="photoTitle">CIS Lab</b>' +   // 像 IG 帳號名稱；活動名稱寫在下面的貼文說明
+			'<div class="ig-who"><b id="photoTitle">CIS Lab</b>' +
 			(place ? '<a href="' + esc(mapUrl(place)) + '" target="_blank" rel="noopener">' + esc(bi(place)) + '</a>' : '') + '</div>';
 		// 同一本相簿的其他照片（縮圖、圓點都用）
 		var mine = [];
 		slides.forEach(function (x, j) { if (x.album === s.album) mine.push(j); });
 
-		// 貼文說明：活動名稱（粗體、另起一行）→ 這張照片的說明 → hashtag → 這本相簿的縮圖
-		$('photoBody').innerHTML = '<p class="ig-title">' + esc(bi(a.title)) + '</p>' +
+		// 編號 → 活動名稱 → 這張照片的說明 → 分類標籤 → 這本相簿的縮圖
+		$('photoBody').innerHTML = '<span class="ig-no">No.' + ('00' + (i + 1)).slice(-3) + '</span><p class="ig-title">' + esc(bi(a.title)) + '</p>' +
 			(p.caption ? '<p class="ig-caption">' + esc(bi(p.caption)) + '</p>' : '') +
-			'<p class="ig-tags">' + (a.cat.zh ? '#' + esc(CIS.pick(a.cat.zh, a.cat.en, a.cat.ja).replace(/\s+/g, '')) + ' ' : '') + '#CISLab</p>' +
+			'<p class="ig-tags">' + (a.cat.zh ? '<span>' + esc(CIS.pick(a.cat.zh, a.cat.en, a.cat.ja)) + '</span>' : '') + '<span>CIS Lab</span></p>' +
 			(mine.length > 1 ? '<section class="ig-thumbs"><h4>' + esc(ui('albumPhotos')) + '</h4><div>' + mine.map(function (j) {
 				return '<button type="button" data-photo="' + j + '"' + (j === i ? ' aria-current="true"' : '') + ' aria-label="' + esc(bi(slides[j].p.caption) || (mine.indexOf(j) + 1) + ' / ' + mine.length) + '">' +
 					'<img src="' + esc(slides[j].p.src) + '" alt="" loading="lazy"></button>';
@@ -240,7 +220,7 @@
 		if (!narrow || !narrow.matches) { m.style.removeProperty('--fit-h'); return; }
 		var other = ['photoHead', 'photoBody', 'photoFoot'].reduce(function (h, id) { return h + $(id).offsetHeight; }, 0) +
 			dlg.querySelector('.ig-actions').offsetHeight;
-		m.style.setProperty('--fit-h', Math.max(160, Math.floor(window.innerHeight * .94 - other - 4)) + 'px');
+		m.style.setProperty('--fit-h', Math.max(160, Math.floor(window.innerHeight * .94 - other - 12)) + 'px');
 	}
 	window.addEventListener('resize', function () { if (dlg.open) fitPhoto(); });
 	function showPhoto(i) { if (slides[i]) { openPhoto(i); goTo(i, false); } }
@@ -314,13 +294,6 @@
 		if (fig) openPhoto(+fig.getAttribute('data-slide'));
 	});
 
-	$('lifeChips').addEventListener('click', function (e) {
-		var b = e.target.closest('[data-album]');
-		if (!b) return;
-		var ai = +b.getAttribute('data-album');
-		var i = slides.findIndex(function (s) { return s.album === ai; });
-		if (i >= 0) goTo(i);
-	});
 	$('lifeFilter').addEventListener('click', function (e) {
 		var b = e.target.closest('[data-filter]');
 		if (!b) return;

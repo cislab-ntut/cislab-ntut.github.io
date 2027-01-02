@@ -5,7 +5,7 @@
 	'use strict';
 	var CIS = window.CIS, $ = CIS.$, ui = CIS.ui, esc = CIS.esc;
 	var PAGE = 15;                       // 每次顯示幾則，其餘按「顯示更多」
-	var state = { q: '', filter: 'all', year: 'all', limit: PAGE };
+	var state = { q: '', year: 'all', limit: PAGE };
 	var all = [];
 
 	function yearOf(p) { var m = String(p.date || '').match(/^\d{4}/); return m ? m[0] : ''; }
@@ -20,7 +20,6 @@
 	}
 
 	function matches(p) {
-		if (state.filter === 'pin' && !p.pin) return false;
 		if (state.year !== 'all' && yearOf(p) !== state.year) return false;
 		if (state.q) {
 			var hay = [p.title, p.titleEn, p.titleJa, p.body, p.bodyEn, p.bodyJa].join(' ').toLowerCase();
@@ -32,9 +31,11 @@
 	function render() {
 		var box = $('newsAllList');
 		var list = all.filter(matches);
+		// 置頂公告一律排最前面，不受「每次顯示幾則」影響
+		list = list.filter(function (p) { return p.pin; }).concat(list.filter(function (p) { return !p.pin; }));
 		var shown = list.slice(0, state.limit);
 		CIS.setNewsOrder(list.filter(function (p) { return p.body; }).map(function (p) { return p.id; }));
-		$('newsCount').textContent = ui('newsCount')(list.length);
+		$('newsCount').innerHTML = ui('newsCount')(list.length).replace(/\d+/, '<b>$&</b>');   // 則數放大顯示
 
 		if (!list.length) {
 			box.innerHTML = '<p class="state-msg"><i class="fa-regular fa-folder-open"></i> ' +
@@ -71,12 +72,6 @@
 	$('newsSearch').addEventListener('input', function (e) {
 		clearTimeout(t);
 		t = setTimeout(function () { state.q = e.target.value.trim().toLowerCase(); state.limit = PAGE; render(); }, 150);
-	});
-	$('newsFilter').addEventListener('click', function (e) {
-		var b = e.target.closest('button[data-filter]');
-		if (!b) return;
-		this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-		state.filter = b.getAttribute('data-filter'); state.limit = PAGE; render();
 	});
 	$('newsYear').addEventListener('change', function (e) { state.year = e.target.value; state.limit = PAGE; render(); });
 

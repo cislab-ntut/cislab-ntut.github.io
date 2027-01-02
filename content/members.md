@@ -10,6 +10,8 @@
     ORCID: 0000-0000-0000-0000                 → 選填，16 碼或完整網址都可以
     email: name@example.com                   → 選填
     共指: 中文說明 // English                  → 選填，與他校共同指導時填寫主要指導教授
+    共指網頁: https://...                      → 選填，主要指導教授的個人網頁，會在彈窗的「共同指導」區塊顯示按鈕
+    畢業學校: 中文說明 // English               → 選填，例如「國立XX大學 (2026) // National XX University (2026)」；在本實驗室念完碩士的人不用寫，會自動帶出 alumni.md 的學校和年份
     別名: Other Spelling                        → 選填，論文上用過的其他英文拼法
     法定英文名: Legal Name                      → 選填，有第二個英文法定姓名（例如雙重國籍）時填寫，會接在英文名後面顯示（Kai-Che Shih / Benjamin Schoen）
 
@@ -17,16 +19,18 @@
 英文名也會用來在「論文發表」中自動標示實驗室成員。
 -->
 
-## 博班修煉中 | Ph.D. students, still in training | 博士課程で修行中
+## 博班修煉 | Ph.D. students, still in training | 博士課程で修行中
 - 張震凡 | Chen-Fan Chang
   GitHub: fan0723
   ORCID: 0000-0003-1804-7934
   共指: 國立清華大學 資訊工程學系 邱德泉 教授 // Prof. Te-Chuan Chiu, Department of Computer Science, National Tsing Hua University
+  共指網頁: https://theochiu.wixsite.com/nthucs
 - 施凱喆 | Kai-Che Shih
   GitHub: benjschoen8
   法定英文名: Benjamin Schoen
   ORCID: 0009-0009-7982-9973
   共指: 國立清華大學 資訊工程學系 邱德泉 教授 // Prof. Te-Chuan Chiu, Department of Computer Science, National Tsing Hua University
+  共指網頁: https://theochiu.wixsite.com/nthucs
 - 陳宣宇 | Xuan-Yu Chen
   GitHub: Ben0607
   ORCID: 0009-0005-7389-7853
@@ -35,9 +39,11 @@
 - 張育丞 | Yu-Cheng Chang
   GitHub: Yucheng0208
   ORCID: 0000-0003-1301-9192
+  畢業學校: 國立臺北科技大學 (2026) // National Taipei University of Technology (2026) // 国立台北科技大学 (2026)
   共指: 國立清華大學 資訊工程學系 沈之涯 教授 // Prof. Chih-Ya Shen, Department of Computer Science, National Tsing Hua University
+  共指網頁: https://www.cs.nthu.edu.tw/~chihya/
 
-## 老鳥拼命中（碩二含以上） | Veterans going all out (M.S. year 2+) | ベテラン奮闘中（修士2年以上）
+## 老鳥拼命（碩二含以上） | Veterans going all out (M.S. year 2+) | ベテラン奮闘中（修士2年以上）
 - 高振皓 | Chen-Hao Kao
   ORCID: 0009-0006-8449-8492
 - 鄭丞皓 | Cheng-Hao Cheng
@@ -55,7 +61,7 @@
 - 徐瑋辰 | Wei-Chen Xu
   ORCID: 0009-0004-5535-6650
 
-## 菜鳥努力中（碩一） | Rookies working hard (M.S. year 1) | 新人がんばり中（修士1年）
+## 菜鳥努力（碩一） | Rookies working hard (M.S. year 1) | 新人がんばり中（修士1年）
 - 范姜芷妤 | Tzu-Yu Fan Chiang
   ORCID: 0009-0006-3566-9320
 - 徐瑜彤 | Yu-Tong Syu
@@ -69,8 +75,9 @@
 - 黃世杰 | SHI-JIE NG
   ORCID: 0009-0003-2854-9281
   共指: 國立清華大學 資訊工程學系 邱德泉 教授 // Prof. Te-Chuan Chiu, Department of Computer Science, National Tsing Hua University
+  共指網頁: https://theochiu.wixsite.com/nthucs
 
 
-## AIS3 助理 | AIS3 assistants | AIS3 アシスタント
+## 強大支援（AIS3 助理） | Mighty support (AIS3 assistants) | 頼れるサポート（AIS3 アシスタント）
 - 陳盈億 | Ying-Yi Chen
 - 張凱傑 | Kai-Chieh Chang

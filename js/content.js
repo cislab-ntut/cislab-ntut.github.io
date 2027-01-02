@@ -94,7 +94,7 @@
 			} else if (!/^\s/.test(raw) && (m = line.match(/^[-*]\s+(.+)$/))) {
 				ensure();
 				var sp = splitPerson(m[1]);
-				person = { zh: sp.zh, en: sp.en, aka: [], legal: [], photo: sp.photo, degree: '', thesis: '', thesisUrl: '', note: '', now: '', web: '', links: [], email: '', coadvisor: '', year: yr.year, group: yr, era: era };
+				person = { zh: sp.zh, en: sp.en, aka: [], legal: [], photo: sp.photo, degree: '', thesis: '', thesisUrl: '', note: '', now: '', web: '', links: [], email: '', coadvisor: '', coWeb: '', school: '', year: yr.year, group: yr, era: era };
 				if (sp.note) { // 相容舊格式「姓名（北科，說明）」
 					var n = sp.note.replace(/^(北科|元智)\s*[-－—，,]?\s*/, '').trim();
 					if (n) person.note = n;
@@ -118,6 +118,8 @@
 				else if (k === 'orcid') addLinks(person, v, 'orcid');
 				else if (/^(email|e-mail|信箱|電子郵件)$/.test(k)) person.email = v;
 				else if (/^(共指|共同指導|主要指導|主要指導教授|coadvisor|co-advisor|advisor)$/.test(k)) person.coadvisor = v;
+				else if (/^(共指網頁|共同指導網頁|coadvisor ?web)$/.test(k)) person.coWeb = /^https?:\/\//i.test(v) ? v : '';
+				else if (/^(畢業學校|畢業|學歷|school|education)$/.test(k)) person.school = v;
 			}
 		});
 		eras.forEach(function (e) {
@@ -207,7 +209,7 @@
 				p.kind = 'alumni';
 				if (!p.degree) p.degree = 'ms';
 				p.stillHere = p.degree === 'ms' && !!current[p.zh];
-				if (p.stillHere) current[p.zh].msYear = p.year;
+				if (p.stillHere) { current[p.zh].msYear = p.year; current[p.zh].msEra = e; }
 				if (!p.en && current[p.zh]) p.en = current[p.zh].en;
 				if (!p.legal.length && current[p.zh]) p.legal = current[p.zh].legal;
 				add(p);

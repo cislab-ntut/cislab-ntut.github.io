@@ -81,11 +81,32 @@
 		else store('lang', next);
 		switchLang(next);
 	});
+	// 換語言會讓上方內容變高或變矮：記住目前看到的區塊，排版穩定前（約 0.8 秒）一直把它固定在原位
+	function keepPlace() {
+		var el = Array.prototype.filter.call(document.querySelectorAll('main > section'), function (s) {
+			var r = s.getBoundingClientRect();
+			return r.top <= 140 && r.bottom > 140;
+		})[0];
+		if (!el) return function () {};
+		var top = el.getBoundingClientRect().top, end = performance.now() + 800, stop = false;
+		function cancel() { stop = true; }
+		return function () {
+			['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (k) { window.addEventListener(k, cancel, { once: true, passive: true }); });
+			(function fix() {
+				if (stop) return;
+				var d = el.getBoundingClientRect().top - top;
+				if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: 'instant' });
+				if (performance.now() < end) requestAnimationFrame(fix);
+			})();
+		};
+	}
 	function switchLang(next) {
+		var keep = keepPlace();
 		root.setAttribute('data-lang', next);
 		applyLang();
 		renderTicker();
 		langHooks.forEach(function (fn) { fn(); });
+		keep();
 		if (newsDlg && newsDlg.open && newsCurrent) openNews(newsCurrent);
 	}
 	// 沒有手動選過語言時，系統語言改變就跟著切換
@@ -170,7 +191,6 @@
 	}
 	// 「中文 // English // 日本語」多語欄位（日文、英文都可省略）
 	function bi(v) { var p = String(v || '').split(/\s+\/\/\s+/); return pick(p[0], p[1], p[2]); }
-	function daysSince(d) { var t = Date.parse(d); return isNaN(t) ? Infinity : (Date.now() - t) / 864e5; }
 
 	var cache = {};
 	function getText(url) {
@@ -288,7 +308,6 @@
 	function newsItemHTML(p) {
 		var badges = '';
 		if (p.pin) badges += ' <span class="news-pin" title="' + ui('pinned') + '"><i class="fa-solid fa-thumbtack"></i>' + ui('pinned') + '</span>';
-		if (daysSince(p.date) <= 14) badges += ' <span class="news-badge"><i class="fa-solid fa-bolt"></i>' + ui('newBadge') + '</span>';
 		var inner = '<time class="news-date" datetime="' + esc(p.date) + '">' + esc(fmtDate(p.date)) + '</time>' +
 			'<span class="news-title">' + esc(newsTitle(p)) + badges + '</span>';
 		if (p.body) {
@@ -305,6 +324,25 @@
 		return '<li class="news-row' + (p.pin ? ' is-pinned' : '') + '" id="news-' + esc(p.id) + '"><div class="news-open is-static">' + inner + '</div></li>';
 	}
 
+	/* ---------------- Email：點了開寄信程式 ---------------- */
+	// 原始碼和畫面都不寫完整信箱（減少垃圾信），載入後才組成 mailto:
+	document.querySelectorAll('[data-mail-user]').forEach(function (el) {
+		el.href = 'mailto:' + el.getAttribute('data-mail-user') + '@' + el.getAttribute('data-mail-domain');
+	});
+
+	/* ---------------- 回到頂端 ---------------- */
+	(function () {
+		var btn = $('toTop');
+		if (!btn) return;
+		function toggle() { btn.classList.toggle('is-on', window.scrollY > 500); }
+		btn.addEventListener('click', function () {
+			var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+			window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+		});
+		window.addEventListener('scroll', toggle, { passive: true });
+		toggle();
+	})();
+
 	/* ---------------- 消息彈窗 ---------------- */
 	var newsDlg = $('newsDialog'), newsCurrent = null, newsOrder = [];
 	function setNewsOrder(ids) { newsOrder = ids.slice(); }
@@ -316,7 +354,6 @@
 		var h = '<p class="news-dlg-meta">' +
 			(p.date ? '<span><i class="fa-regular fa-calendar"></i> ' + esc(fmtDate(p.date)) + '</span>' : '') +
 			(p.pin ? '<span class="news-pin"><i class="fa-solid fa-thumbtack"></i>' + ui('pinned') + '</span>' : '') +
-			(daysSince(p.date) <= 14 ? '<span class="news-badge"><i class="fa-solid fa-bolt"></i>' + ui('newBadge') + '</span>' : '') +
 			'</p><h2 id="newsDlgTitle">' + esc(newsTitle(p)) + '</h2>' +
 			(newsBody(p) ? '<div class="md news-dlg-body">' + md(newsBody(p)) + '</div>' : '');
 		if (p.link) {
@@ -457,7 +494,7 @@
 	window.CIS = {
 		$: $, lang: lang, pick: pick, ui: ui, store: store, onLang: onLang, isHome: IS_HOME,
 		esc: esc, md: md, mdInline: mdInline, bi: bi, getText: getText, failMsg: failMsg,
-		daysSince: daysSince, fmtDate: fmtDate, toast: toast,
+		fmtDate: fmtDate, toast: toast,
 		loadNews: loadNews, newsItemHTML: newsItemHTML, newsTitle: newsTitle, newsBody: newsBody,
 		openNews: openNews, setNewsOrder: setNewsOrder
 	};
